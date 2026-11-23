@@ -1,4 +1,4 @@
-# RedCap Research Wiki Governance
+# Research Wiki Governance
 
 ## Responsibilities
 

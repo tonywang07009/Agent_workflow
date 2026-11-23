@@ -19,29 +19,33 @@ flowchart LR
 <details>
 <summary>執行模式與結案規則</summary>
 
-- 在 `change` 模式下，Agent 等你確認繼續，才進入下一項變更。
-- 在 `auto` 模式下，前置變更完成即可接續。本教材採本機驗收與封存。
+每項變更都由你驗收。驗收後，Agent 在本機封存變更。
 
-Wiki 更新時先累積證據。每個已結案的 workflow ID 只計一次。每滿三個不同 ID，Agent 就用該批證據評估技能。[工作流規則](skills/workflow/SKILL.md) · [結案與評估規則](skills/workflow/references/knowledge.md)
+- 在 `change` 模式下，Agent 等你確認繼續，才開始下一項變更。
+- 在 `auto` 模式下，Agent 在前置變更完成後接續下一項變更。
+
+Agent 在工作過程中收集證據。每個已結案的 workflow ID 只計一次。累積三個不同 ID 後，Agent 使用這三筆結案紀錄和可用的 Wiki 證據評估技能。[工作流規則](skills/workflow/SKILL.md) · [結案與評估規則](skills/workflow/references/knowledge.md)
 
 </details>
 
 ## 手動安裝
 
-1. 進入已建立的練習專案目錄。執行 `pwd`，記下該目錄的絕對路徑。
-2. 回到本教材根目錄，執行套件檢查。
+1. 進入已建立的工作目錄。執行 `pwd`。記下顯示的絕對路徑。
+2. 進入本教材的根目錄。執行套件檢查。
 
    ```bash
    python3 -B verify.py
    ```
 
-3. 看到 `PASS` 後，把下列範例路徑換成練習專案的絕對路徑，再執行安裝。
+   如果檢查失敗，請查看終端機指出的錯誤。排除錯誤後再執行檢查。
+
+3. 看到 `PASS` 後，將範例路徑換成工作目錄的絕對路徑。執行安裝指令。
 
    ```bash
    python3 install.py "/absolute/path/to/your-practice-repo"
    ```
 
-4. 確認終端機顯示 `Installed 15 skills; no existing skills replaced.`。在練習專案中檢查下列目錄。若安裝器回報衝突，請先檢查既有檔案。
+4. 確認終端機顯示 `Installed 15 skills; no existing skills replaced.`。若安裝器回報衝突，請查看訊息列出的現有項目。安裝成功後，到練習專案檢查下列目錄。
 
    ```text
    .agents/skills/
@@ -49,7 +53,7 @@ Wiki 更新時先累積證據。每個已結案的 workflow ID 只計一次。�
    .agents/workflow-kit/management/
    ```
 
-5. 安裝外部工具。
+5. 依練習需要設定外部工具。
 
    - 需要查程式符號時用 SymDex。
    - 需要看 Git 摘要時用 RTK。也可以請 Agent 協助設定。
@@ -59,7 +63,7 @@ Wiki 更新時先累積證據。每個已結案的 workflow ID 只計一次。�
 
 ## 讓 Agent 帶你做
 
-複製本流程後，先請 Agent 讀互動教學，再讀各階段的教學指引。
+安裝完成後，可請 Agent 閱讀互動教學與各階段的教學指引。將下列提示貼到練習專案的 Agent 對話。
 
 - 參考
   - [互動教學](teach.md)
@@ -77,6 +81,6 @@ Wiki 更新時先累積證據。每個已結案的 workflow ID 只計一次。�
 | [skills/](skills/) · [技能分工](docs/skill-contracts.md) | 15 個技能的操作指引、輸入與交接對象，包含 workflow、llm-wiki 與 skill-evolution。 |
 | [專案規則範本](management/AGENTS.md) · [OpenSpec 專案範本](management/openspec-project/) | 記錄練習專案採用的規則、工具與驗收方式。 |
 | [install.py](install.py) · [verify.py](verify.py) · [tests/](tests/) | 安裝技能與資源；檢查教材完整性、安裝衝突、工作流狀態與候選技能。 |
-| [離線課程卡](index.html) · [課程資料](course/lesson.json) · [講者教案](course/speaker-notes.zh-TW.md) | 八個單元及對應練習。 |
-| [舊版流程圖](course/workflow.html) · [圖面規格](course/workflow.archify.json) · [建置程式](course/build.py) | 保存早期課程設計。建置程式同步課程卡；指定 Archify 路徑時也能重建圖面。 |
-| [維護指引](course/weekly-runbook.zh-TW.md) · [歷史來源](course/sources/) | 查閱維護節奏、技能評估程序與原始 RedCap 教材快照。 |
+| [離線課程卡](index.html) · [課程資料](course/lesson.json) · [講者教案](course/speaker-notes.zh-TW.md) | 教學單元及對應練習。 |
+| [舊版流程圖](course/workflow.html) · [圖面規格](course/workflow.archify.json) · [建置程式](course/build.py) | 流程圖保存前一版課程設計與架構。建置程式可更新課程卡。指定 Archify 路徑後，也可重建流程圖。 |
+| [維護指引](course/weekly-runbook.zh-TW.md) · [歷史來源](course/sources/) | 查閱維護週期、技能評估程序與歷史教學資料。 |

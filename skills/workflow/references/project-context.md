@@ -46,7 +46,7 @@ A directly invoked lower-level skill uses the same context via AGENTS or the
 available workflow index, without starting unrelated workflow stages or registering
 a second workflow. Outside workflow, use an explicitly selected existing project
 contract or the project's own approved evidence rules. Missing context returns
-to a narrow selection/clarification, not silent RedCap defaults.
+to a narrow selection or clarification.
 
 ## Ownership
 

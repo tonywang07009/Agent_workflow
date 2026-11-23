@@ -1,8 +1,10 @@
-# RedCap MCP And Command Toolbox
+# MCP And Command Toolbox
+
+Historical teaching excerpt. Commands with omitted project identifiers are marked as text. See the package provenance record for the original commands.
 
 ## Purpose
 
-- [Goal]: keep RedCap/OAI tool use predictable, low-token, and evidence-first.
+- [Goal]: keep OAI tool use predictable, low-token, and evidence-first.
 - [Scope]: repository navigation, MCP health checks, build/test commands, RFsim runtime commands, PDF/spec handling, and report export.
 - [Rule]: do not treat every available MCP as part of the default path. Use the smallest tool that answers the current question.
 - [Date]: 2026-06-27 snapshot. Re-check tool health when Codex, MCP config, or the local environment changes.
@@ -27,8 +29,8 @@ tool-routing packet that follows root `AGENTS.md`:
 - A directly selected primary skill keeps its explicit tool instructions.
   Use this table only for an omitted necessary step.
 - The router selects tools; the primary skill executes its own workflow.
-- Research-wiki work first follows [Context Gate](../../redcap_research_wiki/CONTEXT.md)
-  and [Ask Matt Routing Memo](../../redcap_research_wiki/ASK_MATT_ROUTING_MEMO.md).
+- Research-wiki work first follows the original Context Gate
+  and the original Ask Matt Routing Memo.
 
 ## Cost Control Policy
 
@@ -69,7 +71,7 @@ tool route.
 | [filesystem MCP] | [Available] | `list_allowed_directories` returns `/home/tonywang/OAI` | Startup now uses local binary `/usr/local/bin/mcp-server-filesystem` | Read/list metadata; do not use write/move without explicit approval. |
 | [symdex] | [CLI fallback available] | `symdex --state-dir .symdex repos`; `search`; `text`; `outline` | MCP and CLI command names differ; `callers/callees` may return empty | Main code navigation tool. |
 | [markitdown MCP] | [Partially available] | ASCII Markdown conversion succeeds | Unicode README probe hit `UnicodeDecodeError` | Use for stable non-Unicode document conversion only after small probe. |
-| [mineru MCP] | [Server code compile OK] | `py_compile` on `mineru_mcp_server.py` and scanner | `parse_pdf` mutates Markdown cache, so run only when cache refresh is intended | RedCap PDF/spec cache generation. |
+| [mineru MCP] | [Server code compile OK] | `py_compile` on `mineru_mcp_server.py` and scanner | `parse_pdf` mutates Markdown cache, so run only when cache refresh is intended | Project PDF/spec cache generation. |
 | [Google Drive connector] | [Available] | profile probe succeeds | Cloud scope is wider than daily code review needs | Report export, shared docs, Sheets, Slides. |
 | [GitHub plugin] | [Enabled, task-gated] | config shows enabled | Tool discovery may not expose GitHub actions in every turn | Use only for PR/CI/issue workflows. |
 
@@ -80,7 +82,7 @@ tool route.
 | [Google Drive Docs/Sheets/Slides] | Report export, shared learning reports, presentation materials | The user asks for Drive/Docs/Sheets/Slides output or collaboration. |
 | [Sites] | Frontend Gantt chart deployment or hosted project dashboard | A deployable web app exists and the user asks to save/deploy it. |
 | [Workspace Agents] | Agent configuration work | The user explicitly asks to create or update a workspace agent. |
-| [Google Calendar] | Scheduling only | The user asks for calendar planning; it is not part of RedCap protocol validation. |
+| [Google Calendar] | Scheduling only | The user asks for calendar planning; it is not part of protocol validation. |
 | [GitHub] | PR review, CI triage, issue/MR workflow | The task is explicitly GitHub or CI related. |
 
 ## Known Repair Candidates
@@ -103,18 +105,13 @@ tool route.
 
 ## Code Navigation Commands
 
-```bash
+```text
 rtk /home/tonywang/miniforge3/bin/symdex --state-dir .symdex repos
-rtk /home/tonywang/miniforge3/bin/symdex --state-dir .symdex search <symbol> --repo redcap_oai
-rtk /home/tonywang/miniforge3/bin/symdex --state-dir .symdex find <symbol> --repo redcap_oai
-rtk /home/tonywang/miniforge3/bin/symdex --state-dir .symdex text "<marker>" --repo redcap_oai
-rtk /home/tonywang/miniforge3/bin/symdex --state-dir .symdex outline <path> --repo redcap_oai
-rtk /home/tonywang/miniforge3/bin/symdex --state-dir .symdex callers <function> --repo redcap_oai
-rtk /home/tonywang/miniforge3/bin/symdex --state-dir .symdex callees <function> --repo redcap_oai
+[Project-specific command omitted]
 ```
 
-```bash
-rtk rg -n "<runtime-or-log-marker>" test_log redcap_library agent_doc
+```text
+[Project-specific command omitted]
 ```
 
 Use Symdex, not `rg`, for source symbols, definitions, callers, callees, or
@@ -137,42 +134,40 @@ rtk ctest --test-dir cmake_targets/ran_build/build_test --output-on-failure
 - [Shared or cross-layer change]: build both sides and the closest CTest target.
 - [Docs-only change]: run reference scans and `git diff --check`; do not run CMake unless needed.
 
-## RedCap Runtime Commands
+## Runtime Commands
 
-```bash
-rtk bash redcap_interface/validate_redcap_interface.sh
+```text
+[Project-specific command omitted]
 rtk bash mmtc.menu.bash
 rtk bash mmtc.menu.bash status
 rtk bash mmtc.menu.bash smoke
 rtk bash mmtc.menu.bash gate3
 rtk bash mmtc.menu.bash gate4
-rtk bash mmtc.menu.bash redcap-vs-normal
+[Project-specific command omitted]
 rtk bash mmtc.menu.bash rebuild
 rtk bash mmtc.menu.bash inspect
 ```
 
 - [Daily RFsim]: prefer root `mmtc.menu.bash`.
-- [Paper/demo]: prefer `redcap_interface/mmtc.display.bash`.
+- [Paper/demo]: prefer `mmtc.display.bash` in the original interface directory (path omitted).
 - [Legacy shims]: keep existing compatibility scripts when old reports reference them.
 
 ## Runtime Evidence Commands
 
-```bash
+```text
 rtk docker ps -a
 rtk docker logs <container>
-rtk rg -n "\\[RedCap RA\\]|\\[RedCap BWP\\]|cg-SDT|RRC_INACTIVE|RRCResume|UE with RNTI is RedCap" test_log redcap_library openair2
+[Project-specific command omitted]
 ```
 
-- [Runtime PASS rule]: attach, PDU session, tunnel, or ping success is not enough for RedCap protocol claims.
+- [Runtime PASS rule]: attach, PDU session, tunnel, or ping success is not enough for protocol claims.
 - [Required evidence]: include gNB/UE markers for the claimed behavior, or mark the result as [PARTIAL] with a limitation.
-- [Common marker examples]: `[RedCap RA]`, `[RedCap RA][UE Msg1]`, `[RedCap BWP]`, `cg-SDT`, `RRC_INACTIVE`, `RRCResume`.
+- [Common marker examples]: `cg-SDT`, `RRC_INACTIVE`, `RRCResume`.
 
 ## PDF And Spec Commands
 
-```bash
-rtk sed -n '1,120p' redcap_doc/mineru_markdown/scan_manifest.md
-rtk rg -n "<TS-or-topic>" redcap_doc/specs redcap_doc/mineru_markdown -g '*.md'
-rtk /home/tonywang/miniforge3/envs/mcp/bin/python mcp/magic-pdf/redcap_doc_mineru_scan.py --language ch --max-spec-pages 150
+```text
+[Project-specific command omitted]
 ```
 
 - [Spec lookup]: cached Markdown first, PDF parsing second.
@@ -181,9 +176,8 @@ rtk /home/tonywang/miniforge3/envs/mcp/bin/python mcp/magic-pdf/redcap_doc_miner
 
 ## Documentation Checks
 
-```bash
-rtk rg -n "<new-path-or-marker>" AGENTS.md agent_doc redcap_doc redcap_library redcap_interface -g '*.md' -g '*.sh' -g '*.bash' -g '*.yml' -g '*.yaml'
-rtk git diff --check -- AGENTS.md agent_doc redcap_doc redcap_library redcap_interface
+```text
+[Project-specific command omitted]
 ```
 
 - [Root AGENTS.md]: keep it as a router.

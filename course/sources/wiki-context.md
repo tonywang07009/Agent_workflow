@@ -1,4 +1,4 @@
-# RedCap Research Wiki Context
+# Research Wiki Context
 
 ## Context packet
 
@@ -34,7 +34,7 @@ maintenance work.
 | `next_action` | The next owner, skill, or human review. | Makes handoff explicit. |
 | `critical_check` | Counter explanation, discriminating evidence, and falsifier. | Required only for conclusion-bearing `query`, `decide`, or case-draft work. |
 
-## RedCap DRL xApp glossary
+## DRL xApp glossary
 
 | Term | Definition |
 |---|---|

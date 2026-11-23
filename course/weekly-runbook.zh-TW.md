@@ -1,7 +1,7 @@
 # Wiki 與 Skill 維護節奏
 
 手動流程，不建立背景排程。使用 llm-wiki 與 skill-evolution；
-course/sources/ 的 RedCap 指令僅是歷史案例。
+course/sources/ 的原專案指令僅是歷史案例。
 
 | 時機 | 動作 | 產物／條件 |
 |---|---|---|

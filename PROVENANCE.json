@@ -331,5 +331,36 @@
       "README.md": "1eafe0b19c0a3ac9d56f43c90f6ea9e3d7be7b125d977c35c2ebb9fcd6999721",
       "README.en.md": "545fd79a2a1762116639455eeea81edfde538d2e50ec3a651cd13856103cce4c"
     }
+  },
+  "markdown_cleanup": {
+    "date": "2026-11-23",
+    "scope": "Remove the project name from Markdown and audit the bilingual README against current kit behavior and ASD-STE100 Issue 9 writing principles.",
+    "historical_source": {
+      "git_revision": "87e2f859010895715ea9e2d1e108895fd2aa5b84",
+      "lookup": "git show <git_revision>:<path>",
+      "sha256": {
+        "course/source-index.zh-TW.md": "c420503e1ac693fce5fd62485d5b56986599c46bc43058774168a82f27b2585c",
+        "course/sources/project-toolbox.md": "626bede35faaf19cf7bf353d4763a11556da7b2e878df1225cc3040cfafef6a5",
+        "course/sources/wiki-context.md": "44e314078fbad60479a8548e4a2620c21c21fcb0d3ed38227c1d27cb45c1e4ea",
+        "course/sources/wiki-governance.md": "b5ab77be92b5cfa702e848ae04535d3d9789664873403c12a04e8a2ba98c1528",
+        "course/sources/wiki-index.md": "b079d36b246584815f33280348d6cfeb65efb137299a9c0807d226bab9b914ee",
+        "course/sources/wiki-skill.md": "6e1bd2317238ca496153c35e72745870d3474967825a4b4d226bed0298f412ff"
+      }
+    },
+    "package_sha256": {
+      ".agents/skills/workflow/references/project-context.md": "0441f8ae951f597fdb731caae4d21e704e99fe4f6ff8cf054775fb664b62beaf",
+      "AGENTS.md": "619f56d440d416a7150011404c4e8cdd22e985f7109c1e7ad9f98b6d598a3074",
+      "README.en.md": "a23d3948ca80185d4f8c9022dbc73e478458126b4cb8a345cb999d973a73e5bb",
+      "README.md": "42906dae8ac76c61e35fe88f62037b845eb80116a5bee281f48dc8a37ac3409e",
+      "SOURCE-NOTICE.md": "a55a3de461ee82d73c2e657e1296e31d232ed833ec9dbec31f481f192ae13e08",
+      "course/source-index.zh-TW.md": "6d8aec92021e750b04373e2112d073e3bfb3cb11bb65590cdfc4314bb5d95e55",
+      "course/sources/project-toolbox.md": "88336f886f86535cca5f542e615c3ba2e9cefd40060bf9e0a213824949f11eb0",
+      "course/sources/wiki-context.md": "c26ea75b2e4c6f62430a90daf22b36d0c7950a23059114fb174aeb757491029c",
+      "course/sources/wiki-governance.md": "ff972603b61cfe5ec76bb0a6e6fd7c669024d183d6e9c66c205d2c3dab656909",
+      "course/sources/wiki-index.md": "0b5c741a20fca722eab07fe08bddb888672291b5928636c286c47083480835ad",
+      "course/sources/wiki-skill.md": "99076e12ac66f8a7cf1af1d99fde1cbee0b7a3512b60e748f1c72da40509229d",
+      "course/weekly-runbook.zh-TW.md": "415958901aad3fd9323cf87aa0ee9ab51152eb49c164a5692e7007a19070797e",
+      "skills/workflow/references/project-context.md": "0441f8ae951f597fdb731caae4d21e704e99fe4f6ff8cf054775fb664b62beaf"
+    }
   }
 }

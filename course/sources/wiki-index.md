@@ -1,4 +1,6 @@
-# RedCap Research Wiki Index
+# Research Wiki Index
+
+Some source paths are omitted from this teaching excerpt. See the package provenance record for the original text.
 
 ## Governance
 
@@ -13,7 +15,7 @@
 
 - [Karpathy LLM Wiki Pattern](sources/karpathy-llm-wiki-pattern.md) — source for cumulative derived knowledge structure.
 - [Research Survival Guide PDF](sources/research-survival-guide.md) — research-method source record.
-- [Active RedCap Projects](sources/active-redcap-projects.md) — active project-plan source records.
+- Active Projects — active project-plan source records.
 
 ## Concepts
 
@@ -21,14 +23,14 @@
 
 ## Systems
 
-### RedCap
+### Mobile network
 
-- [RedCap System Map](systems/redcap/overview.md) — configuration-to-runtime overview, repair order, and course route.
-- [Configuration and Capability](systems/redcap/configuration-capability.md) — gNB config, SIB1, and UE capability owners.
-- [RRC and Access](systems/redcap/rrc-access.md) — access gate, capability exchange, and RedCap RA inputs.
-- [BWP, RA, and Scheduling](systems/redcap/bwp-ra-scheduling.md) — initial BWP, CORESET, RACH, Msg2, and scheduler ownership.
-- [Inactive, Power, and SDT](systems/redcap/inactive-power-sdt.md) — feature-separated RRC_INACTIVE, SDT, DRX, eDRX, and PSM route.
-- [Runtime Evidence](systems/redcap/runtime-evidence.md) — retained RFsim evidence and capacity claim boundary.
+- System Map — configuration-to-runtime overview, repair order, and course route.
+- Configuration and Capability — gNB config, SIB1, and UE capability owners.
+- RRC and Access — access gate, capability exchange, and RA inputs.
+- BWP, RA, and Scheduling — initial BWP, CORESET, RACH, Msg2, and scheduler ownership.
+- Inactive, Power, and SDT — feature-separated RRC_INACTIVE, SDT, DRX, eDRX, and PSM route.
+- Runtime Evidence — retained RFsim evidence and capacity claim boundary.
 
 ### A-IoT
 

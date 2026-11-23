@@ -7,9 +7,9 @@
 build.py --archify-root 可重建。workflow.delivery.json 與 workflow.visual-check.json
 是此次圖面的驗收證據，workflow.visual-check.*.png 為此次截圖。
 Archify 的舊截圖、健康檢查與下列原始專案資料均保留為歷史紀錄，
-不代表通用版今日的路由或工具可用性；course/sources/ 原快照不改寫。
+這些紀錄的路由和工具狀態適用於當時的環境。
 
-查核日期：2026-09-09。相對路徑從講師的 RedCap experimental 專案根目錄解析。`sources/` 是只讀教學快照，内部連結與原始碼定位仍以原專案為準，並非獨立可執行的 wiki。
+查核日期為 2026-09-09。`sources/` 供歷史教學參考。部分專案名稱、路徑和指令已省略。原文與來源雜湊見根目錄 `PROVENANCE.json` 的 `markdown_cleanup` 紀錄。其餘原始路徑以講師專案根目錄為準。
 
 ## 來源矩陣
 
@@ -17,13 +17,13 @@ Archify 的舊截圖、健康檢查與下列原始專案資料均保留為歷史
 |---|---|---|---|
 | 主工作流 | `.agents/skills/grill-with-docs/workflow.md`；快照 `sources/workflow.md` | propose／apply／review 的架構核對、文件責任與停止條件 | 程序規則，非某次 runtime 的成功證據 |
 | 專案規則 | `AGENTS.md` 的 File Query Workflow | Symdex MCP／CLI、RTK、直接文件讀取分工 | 實際可呼叫工具與權限仍需當次確認 |
-| 工具箱 | `agent_doc/Project_management/redcap_toolbox.md`；快照 `sources/project-toolbox.md` | 工具用途與命令參考 | health 表是 2026-06-27 快照，未全部重測 |
-| Wiki 治理 | `redcap_research_wiki/governance.md`；快照 `sources/wiki-governance.md` | metadata、evidence tiers、human promotion、capture triage | 人審與結論正確性不由格式檢查器代替 |
-| Wiki 導航 | `redcap_research_wiki/index.md`；快照 `sources/wiki-index.md` | 找 RedCap、A-IoT、xApp／dApp 與決策頁 | 導航不等於讀過全部原始碼 |
-| Context packet | `redcap_research_wiki/CONTEXT.md`；快照 `sources/wiki-context.md` | 問題、來源、claim boundary、critical_check | 這份是 wiki packet 契約，不是 generic domain glossary |
-| Active wiki skill | `redcap_library/skills/redcap_research_wiki/SKILL.md`；快照 `sources/wiki-skill.md` | Runner、Evolution Worker、Water Spider、WIP = 1、人審 | 本專案採用的受限流程，非論文完整自動實驗 |
-| WikiSkill 論文 | `agent_doc/wikiskill.pdf` 第 4 頁圖 2、§3.1；第 5–6 頁 §3.2.1–3.2.4 | 三層、四步、validation gating、skill rollback 與 wiki 留存 | benchmark 不直接推論 RedCap 改善；本次未重跑論文 |
-| Registry | `redcap_library/bash_tool/registry.json` 的兩個 wiki 驗證條目 | 操作入口、輸出與副作用 | manifest 需求仍依 root 規則；普通唯讀檢查不額外建長任務 manifest |
+| 工具箱 | 教材節錄 `sources/project-toolbox.md` | 工具用途與命令參考 | health 表是 2026-06-27 快照，未全部重測 |
+| Wiki 治理 | 教材節錄 `sources/wiki-governance.md` | metadata、evidence tiers、human promotion、capture triage | 人審與結論正確性不由格式檢查器代替 |
+| Wiki 導航 | 教材節錄 `sources/wiki-index.md` | 找行動通訊、A-IoT、xApp／dApp 與決策頁 | 導航不等於讀過全部原始碼 |
+| Context packet | 教材節錄 `sources/wiki-context.md` | 問題、來源、claim boundary、critical_check | 這份是 wiki packet 契約，不是 generic domain glossary |
+| Active wiki skill | 教材節錄 `sources/wiki-skill.md` | Runner、Evolution Worker、Water Spider、WIP = 1、人審 | 本專案採用的受限流程，非論文完整自動實驗 |
+| WikiSkill 論文 | `agent_doc/wikiskill.pdf` 第 4 頁圖 2、§3.1；第 5–6 頁 §3.2.1–3.2.4 | 三層、四步、validation gating、skill rollback 與 wiki 留存 | 論文的 benchmark 結果限於其測試條件；本次未重跑論文 |
+| Registry | 原專案工具登錄檔中的兩個 Wiki 驗證條目 | 操作入口、輸出與副作用 | manifest 需求仍依 root 規則；普通唯讀檢查不額外建長任務 manifest |
 | Archify | [官方專案](https://github.com/tt-a1i/archify)；本機套件 2.17.0-dev.1 | workflow JSON → HTML；固定工具列英文 | 使用相鄰 archify 專案，未修改或升級安裝 |
 | MCP | [官方架構說明](https://modelcontextprotocol.io/docs/learn/architecture) | host／client／server、工具與資源分工 | 無法推論某個 server 今日健康 |
 | Skills | [官方技能說明](https://learn.chatgpt.com/docs/build-skills) | Skills 包裝指引與資源 | 各 host 支援的發現方式與工具名稱須依版本核對 |
@@ -53,10 +53,10 @@ Archify 的舊截圖、健康檢查與下列原始專案資料均保留為歷史
 - 結論：三層方法可作整理框架；此 repo 目前採受限、人審的演進契約。週期表是教材建議，不是已運行自動化。
 - 下一步：由維護者按週期作業選一個有界操作；候選符合門檻再驗證與人審。
 
-## 本次驗證
+## 歷史驗證
 
 ```text
-REDCAP_RESEARCH_WIKI_CHECK PASS pages=26
+[檢查名稱省略] PASS pages=26
 RESEARCH_WIKI_SKILL_EVOLUTION_CONTRACT PASS bounded_packet=1 refusal=1 wip=1 human_promotion=1
 ```
 
@@ -68,4 +68,4 @@ Archify 歷史紀錄：`archify-delivery.json` 與 `archify-browser.json` 保留
 
 教材：`course-browser.json` 記錄 8 張卡片、答案、下一段、Esc 與桌面／手機寬度檢查。`course-preview.png`／`card-preview.png` 是實際瀏覽器畫面。圖與卡片均經視覺檢視；長內容按正常頁面與對話框捲動，不裁掉教學內容。
 
-下載包：根目錄 `verify.py` 可在離線環境檢查 90 分鐘配置、來源、11 個 skills、安裝與拒絕覆蓋；`SHA256SUMS` 檢查交付位元組。
+下載包：根目錄 `verify.py` 可在離線環境檢查 90 分鐘配置、來源、15 個 skills、安裝與拒絕覆蓋；`SHA256SUMS` 檢查交付位元組。

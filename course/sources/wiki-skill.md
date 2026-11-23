@@ -1,25 +1,25 @@
 ---
-name: redcap-research-wiki
-description: Maintain the English-first, source-backed RedCap research wiki when ingesting a bounded source pack, answering a research question, preparing a simulator decision contract, synchronizing an approved conclusion into documentation, triaging reusable knowledge capture, or checking wiki health.
+name: project-research-wiki
+description: Maintain the English-first, source-backed project research wiki when ingesting a bounded source pack, answering a research question, preparing a simulator decision contract, synchronizing an approved conclusion into documentation, triaging reusable knowledge capture, or checking wiki health.
 metadata:
   input: Operation, research question or bounded source paths, target project, requested claim, and human approval state.
   output: Status, proposed paths, evidence paths, claim boundary, unresolved items, and next action.
   tool_dependencies:
-    - validate_redcap_research_wiki
     - test_research_wiki_skill_evolution
-  openspec_change: evolve-redcap-research-wiki-english-cases
 ---
 
-# RedCap Research Wiki
+# Research Wiki
+
+Historical teaching excerpt. Project-specific identifiers are omitted. See the package provenance record for the original skill.
 
 ## Load Contracts
 
-1. Read `redcap_research_wiki/governance.md`.
-2. Read `redcap_research_wiki/index.md`.
+1. Read the original Wiki governance document.
+2. Read the original Wiki index.
 3. Read the target project's `project_plan.md` and `agent_rules.md`.
 4. Read only the source records and pages required by the active question.
-5. Read `redcap_library/redcap_doc_writer_skill/SKILL.md` only for an approved documentation-sync operation.
-6. Resolve `validate_redcap_research_wiki` from `redcap_library/bash_tool/registry.json`.
+5. Read the original documentation skill only for an approved documentation-sync operation.
+6. Resolve the original Wiki validation command from the original project tool registry.
 
 Do not bulk-read historical PDFs or logs. Do not execute direct shell commands from this skill.
 Write all authored prose, result envelopes, and templates in English. Preserve
@@ -82,7 +82,7 @@ active skill unchanged.
 5. Label every technical claim using the governance labels.
 6. Keep new or changed synthesis `review-required`.
 7. Update `index.md` and append an ingest entry to `log.md`.
-8. Invoke `validate_redcap_research_wiki`.
+8. Invoke the original Wiki validation command.
 
 ## Query
 
@@ -114,14 +114,14 @@ active skill unchanged.
 ## Synchronize Documentation
 
 1. Require an approved wiki page with `status: confirmed`.
-2. Use `redcap_library/redcap_doc_writer_skill/SKILL.md` for existing README and stable-document rules.
+2. Use the original documentation skill for existing README and stable-document rules.
 3. Update English and Traditional Chinese public pages together.
 4. Preserve historical reports and their original evidence paths.
 5. Invoke the registered documentation checker that owns the changed route.
 
 ## Lint
 
-1. Invoke `validate_redcap_research_wiki`.
+1. Invoke the original Wiki validation command.
 2. Report broken paths, missing metadata, unsupported labels, orphans, contradictions, and stale claims separately.
 3. Propose mechanical fixes only. Never promote semantic content automatically.
 

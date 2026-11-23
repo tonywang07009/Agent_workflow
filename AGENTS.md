@@ -1,7 +1,7 @@
 # Teaching kit rules
 
 This repository distributes workflow skills, management templates, and an offline
-course. It is not the original RedCap/OAI source repository.
+course. The original OAI source repository is separate.
 
 ## Ownership and source layout
 
@@ -10,7 +10,7 @@ course. It is not the original RedCap/OAI source repository.
 - docs/tools.md: shared tool capabilities, setup links and selection criteria.
 - course/ and index.html: teaching content and offline interaction.
 - install.py: installation; verify.py and tests/: package and behavior checks.
-- course/sources/: historical read-only teaching snapshots, not active policy.
+- course/sources/: historical teaching references, including excerpts with project-specific names omitted.
 
 Modify the existing owner. Create files only for a concrete new responsibility.
 Apply codebase-design depth, locality, deletion and interface-test principles;
