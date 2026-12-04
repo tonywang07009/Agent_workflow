@@ -7,12 +7,12 @@ Design vocabulary belongs to codebase-design.
 | Skill | Input interface | Output / next owner |
 |---|---|---|
 | workflow | Goal/resume and project context | New-workflow grill-with-docs interview before delivery; resume without reconfirmation unless the user adds requirements; verified summary, change checkpoint, closeout and curation offer |
-| grill-with-docs | Unresolved decision and evidence | Goal/acceptance/owner/stop decision, returning to caller |
+| grill-with-docs | Unresolved decision and evidence | First open VDPF decision after checking project and primary sources. Return the result to the caller |
 | codebase-design | Scoped interface question | Depth, seam, adapter, leverage and locality vocabulary |
 | domain-modeling | Domain term or durable decision | Authorized existing glossary/ADR update |
 | improve-codebase-architecture | Concrete friction and scope | Before/after candidates, then selected design discussion |
 | openspec-explore | Question and existing records | Findings without unsolicited implementation |
-| openspec-propose | Selected goal and acceptance | CLI/schema-resolved artifacts for apply |
+| openspec-propose | Selected goal and acceptance | Schema artifacts and a change-specific introduction with a reading order |
 | openspec-apply-change | Change and context files | Implemented tasks with validation/review or bounded blocker |
 | openspec-sync-specs | Delta and canonical specs | Reconciled behavior; no duplicate tool route |
 | openspec-archive-change | Complete change and evidence | Actual archive with verified code-trace.md; failed required sync blocks completion |
@@ -57,6 +57,8 @@ Design vocabulary belongs to codebase-design.
 | Behavior | Check |
 |---|---|
 | Install resources without activating templates or overwriting settings | tests/test_install.py |
+| Local edits, clean merges, conflicts, and deferred review | tests/test_upgrade.py |
+| Preserve Codex settings and reject an incorrect MCP file | tests/test_setup.py |
 | Resume project context; preserve legacy counts | tests/test_workflow_state.py |
 | Distinct current tasks, holdout, resource changes and regression refusal | tests/test_evolution.py through the actual evaluation CLI |
 | Course data, local links and installed resources agree | verify.py / course/build.py |

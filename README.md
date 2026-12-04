@@ -28,6 +28,28 @@ Agent 在工作過程中收集證據。每個已結案的 workflow ID 只計一�
 
 </details>
 
+## 安裝工具與技能
+
+先確認 Codex 已信任目標練習專案。從教材根目錄執行下列指令。第一個參數是練習專案的路徑，第二個是已知符號，第三個是定義該符號的檔案路徑（相對於練習專案根目錄）。範例假設 `src/download.py` 定義了 `resume_download`。
+
+```bash
+bash setup-tools.sh "/absolute/path/to/your-practice-repo" resume_download src/download.py
+```
+
+請在 Linux、WSL 或 macOS 使用 Bash、Python 3.11 以上及支援 MCP 工具呼叫的 Codex CLI。腳本沿用已有的工具，安裝缺少的工具，建立專案索引，並將 SymDex 加入專案的 Codex 設定。首次安裝亦會複製教材技能。看到 `PASS: Codex MCP found` 和正確的檔名，即完成查詢驗收。[安裝需求與工具來源](docs/tools.md#project-tool-setup)
+
+## 升級已安裝的技能與教材資源
+
+從新版教材根目錄執行下列指令。需要 Git 才能合併文字。
+
+```bash
+python3 -B install.py --upgrade "/absolute/path/to/your-practice-repo"
+```
+
+腳本依上次安裝的原文比對。現有檔案已等於新版時會跳過。原文未改時可直接更新。若有本地修改，腳本先暫存，掃描完後才逐檔詢問。輸入 `a` 套用畫面顯示的動作、`k` 保留現有檔案、`l` 稍後處理，或 `q` 結束審閱。遇到衝突時，`a` 代表採用整份新版。舊安裝缺少原文時會顯示兩份檔案的差異。再次執行同一指令即可續審。待處理項目及原文儲存在練習專案的 `.agents/workflow-kit/upgrade.sqlite3`。
+
+新 change 先讀 `introduction.md`。它說明本次規格、設計與任務的用途及閱讀順序。[文件規則](skills/openspec-propose/change-documents.md)
+
 ## 手動安裝
 
 1. 進入已建立的工作目錄。執行 `pwd`。記下顯示的絕對路徑。

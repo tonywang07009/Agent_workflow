@@ -4,38 +4,18 @@ description: Sharpen a repository-grounded plan or design through a one-question
 disable-model-invocation: true
 ---
 
-## Project context
+# Grill with docs
 
-Use applicable AGENTS.md to resolve the selected project's OpenSpec spec/toolbox.
-For missing or ambiguous mappings, read the available workflow skill's
-[project-context guide](../workflow/references/project-context.md).
-This resolves tools and evidence only; it does not start the workflow or repeat
-settled decisions. Follow this skill's own scope after context is resolved.
+Read the applicable project rules, mapped specification, and sources supplied by the user.
+For an unclear project mapping, use the [project context guide](../workflow/references/project-context.md).
 
+1. Use the [VDPF stages](workflow.md) to select the first open decision.
+2. For an open technical fact, search for the applicable standard, official documentation, or original research with a browser. Check its version, conditions, and supporting passage.
+3. If the evidence resolves the decision, state the result and cite the source. Continue to the next open decision.
+4. If a choice changes the requirement or its acceptance, give one concrete example. Ask one question and wait for the answer.
+5. Return the scope, owner, acceptance conditions, stop conditions, and open issues to the caller. Save decisions in the existing project record when requested.
 
-# Grill With Docs
-
-For a cross-project workflow overview, read [workflow.md](workflow.md). Skip
-that reference for a single already-scoped decision.
-
-Read the current project's applicable `AGENTS.md`. Follow its tool routing and
-documentation governance; resolve project paths from that project, not this
-installed skill. Read only relevant contracts, source, and evidence. Inspect
-facts before asking the user; mark unsupported claims `[Needs Verification]`.
-
-1. Establish goal, non-goals, observable behavior, owner, acceptance, and
-   rollback/stop conditions. Resume settled decisions rather than restarting.
-2. Ask one unresolved decision at a time, explain a recommendation, and wait
-   for the answer. Use a concrete example or counterexample to test intent.
-   Do not implement undecided behavior; existing explicit authorization stands.
-3. Use `improve-codebase-architecture` for scoped candidates when ownership or
-   testability is unclear. Skip a full review when the existing design suffices.
-4. Retain agreed decisions in existing OpenSpec or decision records when
-   requested. Follow project context gates for wiki updates. Use
-   `domain-modeling` only for terminology or durable architectural decisions.
-5. Use `openspec-explore` and `openspec-propose` for formal changes as needed.
-   End with scope, acceptance, unresolved issues, and the next stage. Do not
-   repeat approval already supplied by the user.
-
-The user chooses model and effort. Size the evidence pack and decision to the
-task; do not prescribe model names or automatic model-switch gates.
+A standard can permit a feature that a specific endpoint does not support. Check endpoint documentation or a test for that capability.
+Mark a missing technical fact `[Needs Verification]`. If the product response remains open, ask the user to select it.
+Use stage names during teaching or on request. Otherwise, give the conclusion briefly.
+For an unresolved ownership question, use `improve-codebase-architecture`. For a disputed domain term, use `domain-modeling`.

@@ -73,10 +73,7 @@ tests use version control and CI. Do not write or
 modify a TDD test. Missing coverage for an existing acceptance condition returns
 to TDD; a changed acceptance condition returns to OpenSpec.
 
-Read the **Architecture-aware OpenSpec** section of `workflow.md` bundled
-with the available `grill-with-docs` skill and apply its review checks. Resolve that
-skill through the current skill catalog; do not assume a repository-local
-installation or invoke its interview for already-settled decisions.
+Use the [change document rules](../openspec-propose/change-documents.md) to check the approved requirements, design, and tasks.
 
 ### 3. Identify the standards sources
 

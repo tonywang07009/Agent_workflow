@@ -107,6 +107,7 @@ The step is complete when the reader can find the required action, conditions, s
 Compare requirement files, configuration values, task IDs, and checkbox lines with the starting state.
 Check replaced records against their saved hashes.
 Check that test records and result files have the same bytes.
+For changes written with the kit introduction rule, check that the change directory contains a nonempty `introduction.md`. Check its reading order against the dependencies in the specs, design, and tasks.
 Check local links and heading anchors.
 Check affected links from other documents.
 Use the project's document validator and whitespace checks.

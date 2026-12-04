@@ -64,6 +64,28 @@ in [WikiSkill, sections 3.1-3.2](https://arxiv.org/html/2608.27454#S3).
 This kit adds user-selected activation and two distinct local validation tasks;
 these are classroom rules, not reproduced benchmark results.
 
+## Project tool setup
+
+From the source kit, run `bash setup-tools.sh PROJECT SYMBOL PROJECT_RELATIVE_SOURCE_FILE`.
+Select a source file that SymDex can index. Open the project in Codex and trust it before setup.
+Use Linux, WSL, or macOS with Python 3.11 or later. Codex must support the app-server method `mcpServer/tool/call`.
+Put the tool installation directories on PATH for the agent and the setup shell.
+
+| Missing tool | Installation route |
+|---|---|
+| SymDex | Use `uv tool install symdex==0.1.26`. |
+| OpenSpec | Use npm to install `@fission-ai/openspec@1.4.1` in the configured global prefix. |
+| RTK | Use Homebrew if available. Otherwise, download the RTK install script with curl and run it with sh. |
+
+These installation routes require network access. Use an npm prefix writable by the current user.
+Ponytail, Archify, and the LLM Wiki desktop application are optional. The WikiSkill paper is a reference.
+The script stores the index in `.symdex/` under the target project. The index name is `workflow-project`.
+It adds the `symdex-workflow-kit` server to the project file `.codex/config.toml`.
+A conflicting server definition stops setup. Codex opens a temporary thread and calls `search_symbols` through that server.
+A successful check requires the supplied symbol and file name. Open a new project session to load the settings.
+Run setup again to refresh the index and repeat the check. Use the upgrade command to update an installed kit.
+[Codex project settings](https://developers.openai.com/codex/config-basic/) · [SymDex](https://github.com/husnainpk/SymDex) · [RTK](https://github.com/rtk-ai/rtk) · [OpenSpec](https://github.com/Fission-AI/OpenSpec)
+
 ## Classroom environment with uv
 
 In the practice repository, use an isolated environment. The following Bash example uses Python 3.11 or later. On Windows, use the executables in .venv/Scripts. Installation from a registry requires network access.

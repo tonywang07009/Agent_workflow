@@ -8,7 +8,7 @@
       "file": "skills/code-review/SKILL.md",
       "source": ".agents/skills/code-review/SKILL.md",
       "source_sha256": "b4401a94e4664729c68d1f0d5d508e5bde8dc77e312251e8390836df2a0948ac",
-      "package_sha256": "c0207ec66406db512b388fe5a5ca0ff1eaa14db74d0f7b5ff1b628345cebfeab",
+      "package_sha256": "c267105e94d6b6a37f43911aa49ef41144a44431cccfab033194c5a8da26ab23",
       "adapted": true
     },
     {
@@ -78,7 +78,7 @@
       "file": "skills/grill-with-docs/SKILL.md",
       "source": ".agents/skills/grill-with-docs/SKILL.md",
       "source_sha256": "0f598f43568da1ac414cb5836a8e8d436543015943fdeedec3632992ee145966",
-      "package_sha256": "973dc840781ed3f4152532b174b76f3f04061245bcbbc71bb34c8b0943d7d4bc",
+      "package_sha256": "14a19c715281020c07086723521223ff4221b663f82ff59d077f16fd775245bd",
       "adapted": true
     },
     {
@@ -92,7 +92,7 @@
       "file": "skills/grill-with-docs/workflow.md",
       "source": ".agents/skills/grill-with-docs/workflow.md",
       "source_sha256": "781cb43ce571dc819e262659a0c2dbaa81f8e557638e241a7853a874e62c0011",
-      "package_sha256": "fbe922721130437e111fc44ebd2e2a69e49a96a68baa0cdf146142414c264553",
+      "package_sha256": "a4b102a4dafddfb1e9ecec1a77326e5ae9ab1f669de26dc6083ccadfc7a3d2f0",
       "adapted": true
     },
     {
@@ -120,7 +120,7 @@
       "file": "skills/openspec-apply-change/SKILL.md",
       "source": ".codex/skills/openspec-apply-change/SKILL.md",
       "source_sha256": "f78de1f654815a50190c167be9953802ffcb776f74563d2187bc7770bc05c37a",
-      "package_sha256": "34e7464a9431089df0a013442df7482b19b5020a4b2f0406c3d32a25b964932d",
+      "package_sha256": "dc5c8a36e97506e81e411225f27b65d4ec803a0717e4ccf1be6b5c5230961c67",
       "adapted": true
     },
     {
@@ -141,7 +141,7 @@
       "file": "skills/openspec-propose/SKILL.md",
       "source": ".codex/skills/openspec-propose/SKILL.md",
       "source_sha256": "4656b82844debd05e88d11d6119e4958d319e705a181a5ed6c01a8f9a8b8afae",
-      "package_sha256": "b541ba02c231bfbe4fa120b7fbb3caeb816f01ccbccddb2ff1d89b1bc7198017",
+      "package_sha256": "5a06b4905ef3f9c8624efe84d49ccf99cda5899688d121f54384e46eb0babb9a",
       "adapted": true
     },
     {
@@ -361,6 +361,34 @@
       "course/sources/wiki-skill.md": "99076e12ac66f8a7cf1af1d99fde1cbee0b7a3512b60e748f1c72da40509229d",
       "course/weekly-runbook.zh-TW.md": "415958901aad3fd9323cf87aa0ee9ab51152eb49c164a5692e7007a19070797e",
       "skills/workflow/references/project-context.md": "0441f8ae951f597fdb731caae4d21e704e99fe4f6ff8cf054775fb664b62beaf"
+    }
+  },
+  "vdpf_tool_setup_and_upgrade": {
+    "date": "2026-12-04",
+    "source": "User-supplied VDPF research guide and agreed workflow design",
+    "vdpf_source_sha256": "70ba69cee63a5481a84d6aecbd3dcf596cfebadfca3e40617569d6f4c52aeb0a",
+    "scope": "VDPF evidence gates, dependency-ordered change documents, project MCP setup, and local review of skill upgrades",
+    "package_sha256": {
+      ".gitignore": "680de6d57c6c02e76d1d6801474ee5e62dd1432801b3d3bf4b6fafb7e9593932",
+      "README.en.md": "c7cf2b5b5940e741524bae3ce6b003a662b2aae50e844886c90f00cbd98f6fcd",
+      "README.md": "09599bf190ad4d91493a9845f19583932dc5cb3b1727de32afe011974aaca42e",
+      "docs/skill-contracts.md": "62c8c16abc04a492bc869a51b4b75d9a46a263521d613e47202947531bf78db4",
+      "docs/tools.md": "34b103c946f3ce96e4e49d0ae344c55b6784c29680a76b783c6004be3528837b",
+      "install.py": "a91b2cbc4f3586f35eff6377d69046370d0a6c9222f6b4b461866431910e772e",
+      "setup-tools.sh": "0d82ccf96d43c8a313b50638bd5f01bc2c3fa25be272cf052ee98f6de2c14eda",
+      "setup_tools.py": "b2d4437de4e82b3768f35234065cd1d4f1bf37af9cadbf15c0ac5b272ae31b29",
+      "skills/audit-sdd-docs/SKILL.md": "307a5b31adf8e5b669f87a7fdbb7016421fe4330f6cf31fb74ddff4a0153931b",
+      "skills/code-review/SKILL.md": "c267105e94d6b6a37f43911aa49ef41144a44431cccfab033194c5a8da26ab23",
+      "skills/grill-with-docs/SKILL.md": "14a19c715281020c07086723521223ff4221b663f82ff59d077f16fd775245bd",
+      "skills/grill-with-docs/workflow.md": "a4b102a4dafddfb1e9ecec1a77326e5ae9ab1f669de26dc6083ccadfc7a3d2f0",
+      "skills/openspec-apply-change/SKILL.md": "dc5c8a36e97506e81e411225f27b65d4ec803a0717e4ccf1be6b5c5230961c67",
+      "skills/openspec-propose/SKILL.md": "5a06b4905ef3f9c8624efe84d49ccf99cda5899688d121f54384e46eb0babb9a",
+      "skills/openspec-propose/change-documents.md": "455acde9fb4e8fdee0356034588973c5ffa00ee41f28f2430f88413994eaf483",
+      "skills/workflow/SKILL.md": "51c30d4eb79eb25b23a0e658d196d94e83e9158c8816d78ba7ed6fdbfd2e6627",
+      "skills/workflow/references/delivery.md": "bb72dd0529593c81d3e3aacc3ebd29d3363ef1a77226e91cd4c6e7c532547b1e",
+      "tests/test_setup.py": "4b5d0739b76cdb3909512ec72f88f317fa0f0fa0224eaf13d0448afdcd97ffc5",
+      "tests/test_upgrade.py": "bee48b5164d566ee9df768f67fea6a7761b2f850ae3f33a34da30fa79448f0fd",
+      "upgrade.py": "c3b94e2b43e5f7565992d3cb57c8dd90ed0502823924f20c96aa0789f44a0066"
     }
   }
 }

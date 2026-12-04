@@ -26,16 +26,12 @@ Teaching never adds approvals or changes checkpoint mode or human acceptance.
 
 ## Start or resume
 
-1. Begin a new workflow with `$grill-with-docs`. Read applicable `AGENTS.md`
-   and only the existing records needed to ground the interview or distinguish
-   a new workflow from a resume. Confirm intent, goal, non-goals, observable
-   acceptance, owner, and stop conditions before project setup, registration,
-   specification, or implementation. Ask one unresolved decision at a time and
-   wait for its answer; reuse answers already supplied. On resume, do not repeat
-   the interview or request reconfirmation. Re-enter `$grill-with-docs` only when
-   the user introduces new requirements, and clarify their scope and impact before
-   updating scope or implementing them. Status-only and mode-only requests skip
-   the interview and perform only the requested operation.
+1. Use `$grill-with-docs` before project setup or registration. Use the project
+   records to distinguish a new workflow from a resume. Start delivery when
+   the goal, non-goals, observable acceptance, owner, and stop conditions are clear.
+   On resume, reuse the recorded decisions. If the user adds a requirement,
+   return to the first affected VDPF stage before changing the scope.
+   For a status or mode request, perform only the requested operation.
 2. Read applicable project `AGENTS.md` and follow its tool routing. Resolve skills
    from the active catalog or sibling folders in this bundle; load them as needed.
    Resolve the selected OpenSpec project's spec/toolbox through

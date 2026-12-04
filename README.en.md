@@ -28,6 +28,39 @@ The agent collects evidence during the workflow. Each completed workflow ID coun
 
 </details>
 
+## Install the tools and skills
+
+Run the command from the kit root. Supply the project path, a known symbol, and its project-relative file name.
+This example assumes that `src/download.py` defines `resume_download`.
+
+```bash
+bash setup-tools.sh "/absolute/path/to/your-practice-repo" resume_download src/download.py
+```
+
+On Linux, WSL, or macOS, use Bash, Python 3.11 or later, and a Codex CLI with MCP tool call support.
+Run setup for a trusted Codex project. The script reuses available tools and installs missing tools.
+It builds the project index and adds SymDex to the project Codex configuration.
+On first installation, it also copies the kit skills.
+Check that `PASS: Codex MCP found` gives the correct file name. [Setup requirements and tool sources](docs/tools.md#project-tool-setup)
+
+## Upgrade installed skills and kit resources
+
+Run the command from the new kit root. Install Git for text merges.
+
+```bash
+python3 -B install.py --upgrade "/absolute/path/to/your-practice-repo"
+```
+
+The script compares each file with its last installed original.
+It skips files that match the new release. It updates an unchanged original directly.
+For a local edit, it saves the differences. After the scan, it shows one file at a time.
+Enter `a` to apply the displayed action, `k` to keep the current file, `l` for later, or `q` to stop.
+For a conflict, `a` selects the entire release file.
+For an old installation without an original, the script shows the difference between the two files.
+Run the same command to resume. The project stores originals and pending edits in `.agents/workflow-kit/upgrade.sqlite3`.
+
+For a new change, read `introduction.md` first. It gives the purpose and reading order of the specs, design, and tasks. [Document rules](skills/openspec-propose/change-documents.md)
+
 ## Manual installation
 
 1. Open the directory of an existing practice project. Run `pwd`. Record the absolute path that the command shows.

@@ -3,6 +3,8 @@ from pathlib import Path
 import shutil
 import sys
 
+from upgrade import save_installation, upgrade
+
 
 def install(repo):
     repo = Path(repo).expanduser().resolve()
@@ -33,6 +35,7 @@ def install(repo):
         created.append(resources)
         for name in ('docs', 'management'):
             shutil.copytree(kit / name, resources / name)
+        save_installation(repo, kit)
     except Exception:
         for dest in reversed(created):
             if not dest.resolve().is_relative_to(repo):
@@ -43,10 +46,18 @@ def install(repo):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
-        sys.exit('Usage: python3 install.py /path/to/existing/practice-repo')
+    import argparse
+    import sqlite3
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('repository', type=Path)
+    parser.add_argument('--upgrade', action='store_true', help='Review updates to an installed kit')
+    args = parser.parse_args()
     try:
-        count = install(sys.argv[1])
-    except (ValueError, OSError) as exc:
+        if args.upgrade:
+            remaining = upgrade(args.repository.expanduser(), Path(__file__).resolve().parent)
+            print(f'Pending files: {remaining}')
+            sys.exit(2 if remaining else 0)
+        count = install(args.repository)
+        print(f'Installed {count} skills; no existing skills replaced.')
+    except (ValueError, OSError, sqlite3.Error) as exc:
         sys.exit(str(exc))
-    print(f'Installed {count} skills; no existing skills replaced.')

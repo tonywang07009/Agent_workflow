@@ -85,10 +85,7 @@ records; link it from design/tasks rather than appending logs to design.
    - **spec-driven**: proposal, specs, design, tasks
    - Other schemas: follow the contextFiles from CLI output
 
-Read the **Architecture-aware OpenSpec** section of `workflow.md` bundled
-with the available `grill-with-docs` skill and apply its implementation checks. Resolve that
-skill through the current skill catalog; do not assume a repository-local
-installation or invoke its interview for already-settled decisions.
+Use the [change document rules](../openspec-propose/change-documents.md) to check the approved requirements, design, and tasks.
 
 5. **Show current progress**
 

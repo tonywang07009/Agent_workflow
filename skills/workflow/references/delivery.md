@@ -74,9 +74,7 @@ cannot be established reliably, clarify it without overwriting existing work.
 | Review/validation | `code-review`, project validation commands | Address Standards and Spec findings; retain commands, results, limitations, and evidence paths. Reuse an applicable review already completed by apply. Prepare code-trace.md before the walkthrough. Present the completed implementation and validation evidence for human acceptance; reuse explicit acceptance for this delivered scope, but do not infer it from silence, passing checks, or agent reviews. If pending or rejected, retain the checkpoint and resolve feedback before proceeding. |
 | Sync/archive | `openspec-sync-specs`, `openspec-archive-change` | Required tasks, artifacts, tests, and review complete; delta specs reconciled (or no delta); archive and verified `code-trace.md` exist and evidence remains reachable. |
 
-Load only needed stage references. The available `grill-with-docs/workflow.md`
-supplies shared architecture/evidence principles, not a requirement to run every
-skill on every task.
+For a new requirement, return to the affected [interview stage](../../grill-with-docs/workflow.md). Resume delivery from the resulting decision.
 
 ## Integrating downstream checkpoints
 
