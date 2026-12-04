@@ -54,8 +54,13 @@ python3 -B install.py --upgrade "/absolute/path/to/your-practice-repo"
 The script compares each file with its last installed original.
 It skips files that match the new release. It updates an unchanged original directly.
 For a local edit, it saves the differences. After the scan, it shows one file at a time.
-Enter `a` to apply the displayed action, `k` to keep the current file, `l` for later, or `q` to stop.
-For a conflict, `a` selects the entire release file.
+Enter:
+-  `a` to apply the displayed action
+-  `k` to keep the current file,
+-  `l` for later, 
+-  `q` to stop.
+For a conflict, 
+- `a` selects the entire release file.
 For an old installation without an original, the script shows the difference between the two files.
 Run the same command to resume. The project stores originals and pending edits in `.agents/workflow-kit/upgrade.sqlite3`.
 

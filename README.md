@@ -46,7 +46,11 @@ bash setup-tools.sh "/absolute/path/to/your-practice-repo" resume_download src/d
 python3 -B install.py --upgrade "/absolute/path/to/your-practice-repo"
 ```
 
-腳本依上次安裝的原文比對。現有檔案已等於新版時會跳過。原文未改時可直接更新。若有本地修改，腳本先暫存，掃描完後才逐檔詢問。輸入 `a` 套用畫面顯示的動作、`k` 保留現有檔案、`l` 稍後處理，或 `q` 結束審閱。遇到衝突時，`a` 代表採用整份新版。舊安裝缺少原文時會顯示兩份檔案的差異。再次執行同一指令即可續審。待處理項目及原文儲存在練習專案的 `.agents/workflow-kit/upgrade.sqlite3`。
+腳本依上次安裝的原文比對。現有檔案已等於新版時會跳過。原文未改時可直接更新。若有本地修改，腳本先暫存，掃描完後才逐檔詢問。
+- 輸入 `a` 套用畫面顯示的動作、
+- `k` 保留現有檔案、
+- `l` 稍後處理，或 `q` 結束審閱。遇到衝突時，
+- `a` 代表採用整份新版。舊安裝缺少原文時會顯示兩份檔案的差異。再次執行同一指令即可續審。待處理項目及原文儲存在練習專案的 `.agents/workflow-kit/upgrade.sqlite3`。
 
 新 change 先讀 `introduction.md`。它說明本次規格、設計與任務的用途及閱讀順序。[文件規則](skills/openspec-propose/change-documents.md)
 
