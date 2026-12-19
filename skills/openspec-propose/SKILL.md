@@ -17,6 +17,8 @@ If the goal is unclear, ask one question about the intended behavior.
 Use the existing change when the user requests a continuation.
 If a new name conflicts with an existing change, clarify which change to use.
 
+Apply [Architecture-aware OpenSpec](../grill-with-docs/workflow.md#architecture-aware-openspec) to the selected scope.
+
 1. Derive a change name from the goal. Run `openspec new change "<name>"`.
 2. Run `openspec status --change "<name>" --json`. Read the artifact dependencies and the implementation prerequisites.
 3. For each required artifact that is ready, run `openspec instructions <artifact-id> --change "<name>" --json`.

@@ -17,6 +17,9 @@ For missing or ambiguous mappings, read the available workflow skill's
 This resolves tools and evidence only; it does not start the workflow or repeat
 settled decisions. Follow this skill's own scope after context is resolved.
 
+Before writing agent instructions, OpenSpec, or human-facing prose, apply
+the kit's docs/output.md drafting and layout checks; resolve its resource
+location through [workflow project context](../workflow/references/project-context.md#resource-locations).
 
 ## Host compatibility
 
@@ -27,7 +30,6 @@ locally. Delegate only when authorized. Resolve artifact paths from the
 installed OpenSpec CLI; fields such as `planningHome`, `artifactPaths`, and
 `actionContext` may be project extensions. If absent, inspect the CLI
 instructions and actual change paths rather than inventing values.
-
 
 Implement tasks from an OpenSpec change.
 
@@ -73,7 +75,7 @@ records; link it from design/tasks rather than appending logs to design.
 
    **Handle states:**
    - If `state: "blocked"` (missing artifacts): show message, use openspec-propose to complete the missing artifacts of the selected change without creating a duplicate
-   - If `state: "all_done"`: congratulate, suggest archive
+   - If `state: "all_done"`: route to review and human trace, not completion
    - Otherwise: proceed to implementation
 
    **Workspace guard:** If status JSON reports `actionContext.mode: "workspace-planning"` and `allowedEditRoots` is empty, explain that full workspace apply is not supported in this slice. Treat linked repos and folders as read-only context, ask the user to select an affected area through an explicit implementation workflow, and STOP before editing files.
@@ -85,7 +87,12 @@ records; link it from design/tasks rather than appending logs to design.
    - **spec-driven**: proposal, specs, design, tasks
    - Other schemas: follow the contextFiles from CLI output
 
-Use the [change document rules](../openspec-propose/change-documents.md) to check the approved requirements, design, and tasks.
+Read [Architecture-aware OpenSpec](../grill-with-docs/workflow.md#architecture-aware-openspec) bundled
+with the available `grill-with-docs` skill and apply its implementation checks. Resolve that
+skill through the current skill catalog; do not assume a repository-local
+installation or invoke its interview for already-settled decisions.
+
+   Check the [change documents](../openspec-propose/change-documents.md) against the approved scope.
 
 5. **Show current progress**
 
@@ -95,6 +102,12 @@ Use the [change document rules](../openspec-propose/change-documents.md) to chec
    - Remaining tasks overview
    - Dynamic instruction from CLI
 
+**Step 5.5.** After the context and document checks, use the
+[architecture handoff](../architecture-analysis/references/openspec-handoff.md)
+for pending authorized implementation before any prototype or code. Reuse current
+workflow findings. Keep blocked, completed, read-only and status-only routes unchanged.
+Follow [prototype and review checks](../workflow/references/checkpoints.md) for applicable tasks.
+
 6. **Implement tasks (loop until done or blocked)**
 
    For each pending task:
@@ -102,20 +115,34 @@ Use the [change document rules](../openspec-propose/change-documents.md) to chec
    - For behavior-changing work, invoke `/tdd` before implementation; if it is not applicable, record why and run the narrowest relevant validation
    - Make the code changes required
    - Keep changes minimal and focused
+   - Complete the TDD local semantic check for the verifiable behavior, including
+     required callers/config/tests; record evidence and resolve in-scope findings
    - Mark task complete in the tasks file: `- [ ]` → `- [x]`
    - Continue to next task
 
-   **Pause if:**
+   Diagnose and repair authorized in-scope failures and rerun affected checks.
+
+   After architecture changes, refresh the guide and compare actual results with the Step 5.5 plan before review.
+
+   **Pause dependent work if:**
    - Task is unclear → ask for clarification
-   - Implementation reveals a design issue → suggest updating artifacts
-   - Error or blocker encountered → report and wait for guidance
+   - A design issue needs an unapproved requirement, interface or scope change
+   - Permission is missing or a blocker remains after authorized diagnosis
    - User interrupts
 
 7. **Review completed work**
 
+   In workflow, follow its [architecture/human trace contract](../workflow/references/architecture.md)
+   and, for GitHub only, the [GitHub scheduling contract](../workflow/references/github.md). For that route resolve the
+   scoped Issue before implementation, and keep only one unmerged change active.
+   After agent review, deliver complete diagrams/code-trace.md for the human
+   walkthrough; do not treat completed tasks as accepted or merged work.
+
    After all task checkboxes are complete:
    - Confirm a fixed point for the change; ask the user if it cannot be inferred from the change context
    - Invoke `/code-review` against that fixed point
+   - Invoke bundled `ponytail-debt` and reconcile the results through workflow's
+     [technical debt contract](../workflow/references/technical-debt.md)
    - If the review finds defects, return to the affected task and do not report implementation complete
 
 8. **On completion or pause, show status**
@@ -123,7 +150,7 @@ Use the [change document rules](../openspec-propose/change-documents.md) to chec
    Display:
    - Tasks completed this session
    - Overall progress: "N/M tasks complete"
-   - If all done: suggest archive
+   - If all done: refresh architecture/trace and hand off to human trace before archive/PR preparation
    - If paused: explain why and wait for guidance
 
 **Output During Implementation**
@@ -154,7 +181,7 @@ Working on task 4/7: <task description>
 - [x] Task 2
 ...
 
-All tasks complete! Ready to archive this change.
+Implementation tasks complete. Refresh the diagrams/trace and proceed to human trace acceptance; follow the selected delivery route.
 ```
 
 **Output On Pause (Issue Encountered)**
@@ -185,7 +212,8 @@ What would you like to do?
 - Do not report implementation complete until applicable TDD or narrow validation and code review have completed
 - Keep code changes minimal and scoped to each task
 - Update task checkbox immediately after completing each task
-- Pause on errors, blockers, or unclear requirements - don't guess
+- Repair clear in-scope failures and revalidate; pause dependent work for
+  unresolved requirements, scope/permission gaps or remaining blockers
 - Use contextFiles from CLI output, don't assume specific file names
 
 **Fluid Workflow Integration**

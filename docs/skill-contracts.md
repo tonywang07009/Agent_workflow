@@ -6,7 +6,7 @@ Design vocabulary belongs to codebase-design.
 
 | Skill | Input interface | Output / next owner |
 |---|---|---|
-| workflow | Goal/resume and project context | New-workflow grill-with-docs interview before delivery; resume without reconfirmation unless the user adds requirements; verified summary, change checkpoint, closeout and curation offer |
+| workflow | Goal/resume and project context | New-workflow grill-with-docs interview before delivery; resume without reconfirmation unless the user adds requirements; verified summary, change checkpoint, route-specific closeout |
 | grill-with-docs | Unresolved decision and evidence | First open VDPF decision after checking project and primary sources. Return the result to the caller |
 | codebase-design | Scoped interface question | Depth, seam, adapter, leverage and locality vocabulary |
 | domain-modeling | Domain term or durable decision | Authorized existing glossary/ADR update |
@@ -20,6 +20,14 @@ Design vocabulary belongs to codebase-design.
 | code-review | Fixed point, current work and requirements | Separate Standards/Spec findings |
 | llm-wiki | Project, operation and bounded sources | Knowledge update with evidence for the next batch |
 | audit-sdd-docs | Validated change documents and scoped evidence | Findings for human review |
+| architecture-analysis | Affected source, callers, tests | Read-only brief or authorized Step 5.5 updates |
+| prototype | Design question | Disposable example for human review |
+| ponytail | Approved behavior | Smallest complete implementation and checks |
+| ponytail-debt | Scoped shortcut markers | Findings for the improvement register |
+| write-readme | Verified entry points and definitions | Homepage or four-section module pages |
+| write-reviewable-pr | Reviewed diff and evidence | PR draft for the selected repository |
+| writing-for-agents | Agent instructions | Focused instructions and conditional references |
+| plot-experiment-results | Saved measurements | Labeled figures with evidence links |
 | skill-evolution | Patterns, events, target and history | Maintenance/refusal/candidate/validation/promotion result |
 
 ## Architecture changes
@@ -47,8 +55,7 @@ Design vocabulary belongs to codebase-design.
 - Archive owns the per-change code trace format and path verification; workflow
   reports its archived location. The tree follows actual project paths and nesting,
   marks omitted branches, and links canonical acceptance without duplicating it.
-- Workflow owns human change acceptance and the subsequent root README update
-  after change completion. The README is the current project user manual and file
+- Workflow owns human change acceptance and README review before archive. The README is the current project user manual and file
   guide; its actual tree and verified usage complement the archived code trace.
   Both checkpoint modes require this closeout and reuse existing human acceptance.
 
@@ -78,3 +85,17 @@ Manual contract walkthroughs:
 
 These walkthroughs check procedural consistency, not measured agent improvement.
 Real candidates still require real task execution and evidence review.
+
+## Follow one change
+
+Read the [delivery selection](../skills/workflow/references/project-context.md#delivery-selection)
+before registering. Record the route in the project toolbox. For example, a local search
+feature needs a test for zero matches, a human walkthrough and a verified archive.
+The GitHub route also requires a scoped Issue, an accepted PR head and merge evidence.
+
+| When | Owner | What to inspect |
+|---|---|---|
+| Before code | [Architecture handoff](../skills/architecture-analysis/references/openspec-handoff.md) | Check each affected path against the design. Direct apply reuses the assessment. |
+| At a design question | [Prototype checks](../skills/workflow/references/checkpoints.md) | Run only the applicable example. Verify the result before extraction. |
+| Before acceptance | [Review and debt](../skills/workflow/references/technical-debt.md) | Resolve acceptance defects. Record justified deferrals separately. |
+| At delivery | [State helper](../skills/workflow/references/state.md) | Local ends at `archived`. GitHub needs `merged` and project knowledge closeout. |

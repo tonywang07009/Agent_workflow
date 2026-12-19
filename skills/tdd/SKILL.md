@@ -14,6 +14,12 @@ settled decisions. Follow this skill's own scope after context is resolved.
 
 # Test-Driven Development
 
+## Writing rules
+
+For agent instructions, OpenSpec, README, reports, and decision questions,
+apply `docs/output.md` via [project context](../workflow/references/project-context.md#resource-locations).
+It owns language, ASD-STE100, length, and README review rules. Keep raw evidence and required syntax intact.
+
 Read the current project's applicable `AGENTS.md` for tool routing and constraints.
 Resolve project paths from that project, not from this installed skill.
 
@@ -100,12 +106,29 @@ path, interface, locality, and simplest sufficient change. Record material
 decisions in the design contract. Escalate architecture review only for unclear
 ownership, major seam changes, or an interface that cannot test the behavior.
 This replaces the separate `implement` entrypoint.
+Use codebase-design for interface/locality decisions and bundled ponytail for
+the smallest sufficient change, retaining the user's selected level/model.
 
 Keep one acceptance condition per slice. Difficult state or concurrency work
 needs counterexamples and focused review, not weaker acceptance. Use the user's
 selected model and effort. Run affected build/type checks and regressions after
 GREEN. Apply hash/read-only checks only to designated protected tests. Finish
 with `code-review`; implementation does not authorize commit or push.
+
+After each verifiable behavior is complete across its implementation, callers,
+configuration and tests, perform a local semantic check before marking its task
+complete. Follow the actual data/control flow against the corresponding approved
+OpenSpec acceptance: required behavior, missing cases, conflicting behavior,
+unrequested changes, and relevant error/boundary conditions. Different wording
+or implementation style alone is not a mismatch. Check readability against
+documented project conventions and concrete maintenance cost, not personal taste.
+
+Keep a compact requirement -> implementation -> test/raw evidence -> gap ->
+resolution entry in the existing scoped review/evidence record; link it from
+tasks rather than copying the spec. Repair clear, in-scope, verifiable defects
+and rerun affected checks. Ask about ambiguous requirements, scope expansion or
+unapproved interface changes; independent work may continue. This agent check
+uses no CLM and does not replace change-wide review or human acceptance.
 
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.

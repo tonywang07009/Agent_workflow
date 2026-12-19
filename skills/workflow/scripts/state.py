@@ -183,6 +183,12 @@ def normalize_record(data):
         cid, stage = change.get("id"), change.get("stage", "planned")
         if not isinstance(cid, str) or not cid.strip() or cid in ids or stage not in STAGES:
             raise ValueError("Invalid/duplicate change ID or stage")
+        if delivery == "github" and stage == "archived":
+            raise ValueError("GitHub delivery uses prepared instead of archived")
+
+        if delivery == "local" and stage in {"awaiting_merge", "merged"}:
+            raise ValueError("Local delivery ends at archived")
+
         ids.add(cid)
         original = absolute(change["original_path"])
         if original in roots:
@@ -236,8 +242,16 @@ def apply(state, request):
         supplied = request["record"]
         if isinstance(supplied, dict):
             old = state['workflows'].get(wid, {})
-            supplied = {**supplied, 'delivery': supplied.get('delivery', old.get('delivery', 'local'))}
-            if action == 'checkpoint' and isinstance(supplied.get('changes'), list):
+            if action == "register" and "delivery" not in supplied:
+                raise ValueError("Choose local or github delivery before registration")
+
+            if action == "checkpoint":
+                delivery = old.get("delivery", "local")
+                if supplied.get("delivery", delivery) != delivery:
+                    raise ValueError("Cannot change delivery during a checkpoint")
+                supplied = {**supplied, "delivery": delivery}
+
+            if action == "checkpoint" and isinstance(supplied.get('changes'), list):
                 previous_changes = {c['id']: c for c in old.get('changes', [])}
                 supplied['changes'] = [
                     {**c, 'github': c.get('github', previous_changes.get(c.get('id'), {}).get('github', {}))}

@@ -8,6 +8,9 @@ individual changes are archived; it describes the whole project's tool choices.
 
 | Field | Value to resolve |
 |---|---|
+| delivery | Select `local` or `github` once for this project. Reuse on future registrations. |
+| GitHub only | Repository, target branch, Issue/PR mapping, checks and publication authority |
+| Architecture | Required views, renderer, evidence and permitted alternatives |
 | Project key / goal | Confirmed project scope |
 | Project root / OpenSpec root | Absolute paths resolved on this machine |
 | Scoped changes / dependencies | Actual CLI-resolved IDs and locations |

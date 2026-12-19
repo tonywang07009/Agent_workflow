@@ -78,7 +78,7 @@ Put the tool installation directories on PATH for the agent and the setup shell.
 | RTK | Use Homebrew if available. Otherwise, download the RTK install script with curl and run it with sh. |
 
 These installation routes require network access. Use an npm prefix writable by the current user.
-Ponytail, Archify, and the LLM Wiki desktop application are optional. The WikiSkill paper is a reference.
+The kit includes Ponytail instructions. External plugins and the LLM Wiki desktop application are optional. Use Archify when the project requires it. The WikiSkill paper is a reference.
 The script stores the index in `.symdex/` under the target project. The index name is `workflow-project`.
 It adds the `symdex-workflow-kit` server to the project file `.codex/config.toml`.
 A conflicting server definition stops setup. Codex opens a temporary thread and calls `search_symbols` through that server.

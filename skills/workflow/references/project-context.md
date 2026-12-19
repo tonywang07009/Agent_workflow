@@ -11,7 +11,29 @@ In this source kit, docs/ and management/ are at the kit root. install.py copies
 them to <target>/.agents/workflow-kit/docs/ and management/.
 Resolve those paths from the target repository, not the original author's machine.
 With a nonstandard skill installation, ask for the kit-resource location if it
-cannot be found. A missing guide does not prove tool availability.
+cannot be found. A missing guide does not prove tool availability. The same resource pack
+contains docs/output.md and management/readme templates. Resolve Archify and GitHub
+capabilities in the selected toolbox; record actual repository/target branch,
+publishing authorization, discussion/idea/architecture roots, trial records, and required checks.
+For explicitly requested environment setup, read the resource pack's
+docs/tools.md. Prefer project-scoped configuration; show concrete differences
+and obtain confirmation before new user/system-level changes. Installation
+does not register a workflow or initialize project state before scope confirmation.
+Read project rules for deferred technologies and excluded tools.
+
+## Delivery selection
+
+On first setup, read the project rules and mapped toolbox. Reuse an explicit selection.
+Otherwise ask once whether the project uses local archive or GitHub delivery.
+For example, a classroom exercise can finish after local acceptance and archive.
+A shared repository can require an Issue, a reviewed PR and a verified manual merge.
+Do not infer the choice from a remote, credentials or silence.
+
+After scope confirmation, save `delivery` as `local` or `github` in the selected project toolbox.
+Pass it explicitly in each new registration. On resume use the workflow record.
+Legacy records without this field retain local delivery. Resolve conflicts before dependent work.
+A new project choice cannot silently migrate active or completed workflows.
+Checkpoint mode controls when to pause independently of delivery.
 
 ## First setup
 
@@ -45,8 +67,8 @@ context is resolved rather than resetting counts.
 A directly invoked lower-level skill uses the same context via AGENTS or the
 available workflow index, without starting unrelated workflow stages or registering
 a second workflow. Outside workflow, use an explicitly selected existing project
-contract or the project's own approved evidence rules. Missing context returns
-to a narrow selection or clarification.
+contract or the project's own approved evidence rules. If context is missing,
+resolve that selection before using a project-specific default.
 
 ## Ownership
 

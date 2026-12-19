@@ -15,7 +15,7 @@ class InstallTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
             (repo / 'AGENTS.md').write_text('Existing project rules', encoding='utf-8')
-            self.assertEqual(install.install(repo), 15)
+            self.assertEqual(install.install(repo), 23)
             self.assertTrue((repo / '.agents/workflow-kit/management/openspec-project/toolbox.md').is_file())
             self.assertTrue((repo / '.agents/workflow-kit/docs/tools.md').is_file())
             self.assertTrue((repo / '.agents/skills/llm-wiki/SKILL.md').is_file())

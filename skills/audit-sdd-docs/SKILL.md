@@ -27,6 +27,12 @@ If the project uses OpenSpec, read its progress, handoff, and selected change do
 Use the project's status command from the product root.
 Get document paths from that result.
 
+For current product READMEs in scope, apply the [README rules](../write-readme/SKILL.md#choose-the-pages) within this audit.
+Select the layout by location. Check the first command, visible results and optional menu on the homepage.
+Check the four ordered sections on module pages. Complete the review without invoking a second audit.
+Preserve the original mode. A missing translation in an inspection is a finding only.
+Keep the document's own structure for other Markdown files.
+
 ## 1. Record the starting state
 
 Read the requirements, proposal, design, tasks, configuration, and validation records for the selected scope.
@@ -107,7 +113,6 @@ The step is complete when the reader can find the required action, conditions, s
 Compare requirement files, configuration values, task IDs, and checkbox lines with the starting state.
 Check replaced records against their saved hashes.
 Check that test records and result files have the same bytes.
-For changes written with the kit introduction rule, check that the change directory contains a nonempty `introduction.md`. Check its reading order against the dependencies in the specs, design, and tasks.
 Check local links and heading anchors.
 Check affected links from other documents.
 Use the project's document validator and whitespace checks.

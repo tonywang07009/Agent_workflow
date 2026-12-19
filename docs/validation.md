@@ -59,3 +59,20 @@ The evolution CLI checks hashes and declared evidence records. It does not judge
 the content of evidence or measure agent quality. Real candidates need actual
 project tasks, evidence review and the specified activation decision. Procedural
 walkthroughs are documented in [skill-contracts.md](skill-contracts.md).
+
+## Portable workflow kit, 2026-12-19
+
+The previous results describe earlier versions. The current source is in `skills/`,
+`docs/` and `management/`. The repository's existing `.agents/` installation and
+course snapshots do not define this release.
+
+- On Linux, 35 tests passed with `python3 -B -m unittest discover -s tests`.
+  Temporary projects exercised selection, resume, archive, simulated GitHub
+  evidence, knowledge closeout, prototype routing and Notebook review.
+- An unchanged installation from revision `259d44f` upgraded from 15 to 23 skills.
+  A second upgrade reported zero pending files. The installed skills, guides and
+  templates matched the release files.
+- Six Mermaid diagrams rendered separately in headless Chrome at a narrow width.
+  The homepage pair uses the same commands and link destinations.
+- These checks exclude live GitHub delivery, external tool installation, user
+  acceptance and formal English vocabulary certification.

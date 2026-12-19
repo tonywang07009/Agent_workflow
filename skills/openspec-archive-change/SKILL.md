@@ -17,6 +17,9 @@ For missing or ambiguous mappings, read the available workflow skill's
 This resolves tools and evidence only; it does not start the workflow or repeat
 settled decisions. Follow this skill's own scope after context is resolved.
 
+Before writing agent instructions, OpenSpec, or human-facing prose, apply
+the kit's docs/output.md drafting and layout checks; resolve its resource
+location through [workflow project context](../workflow/references/project-context.md#resource-locations).
 
 ## Host compatibility
 
@@ -28,8 +31,15 @@ installed OpenSpec CLI; fields such as `planningHome`, `artifactPaths`, and
 `actionContext` may be project extensions. If absent, inspect the CLI
 instructions and actual change paths rather than inventing values.
 
-
 Archive a completed change in the experimental workflow.
+
+Within a GitHub workflow, prepare the archive on the delivery branch after
+human trace acceptance. Refresh diagrams/trace before that walkthrough through
+[architecture.md](../workflow/references/architecture.md). Code, synced specs,
+archive and README travel in one PR. Local archive success is stage prepared,
+not merged/completed. Follow [github.md](../workflow/references/github.md); the
+user merges and workflow verifies the result. Resume an already-moved archive
+rather than recreating/moving it. Legacy local contracts keep their semantics.
 
 **Input**: Optionally specify a change name. If omitted, check if it can be inferred from conversation context. If vague or ambiguous you MUST prompt for available changes.
 
@@ -80,8 +90,9 @@ Archive a completed change in the experimental workflow.
    designated protected high-risk tests.
    For a documentation or governance change, verify its validation contract and
    documentation/governance review result. Stop when any required evidence is
-   absent. A GitHub Issue mirror is external projection evidence only: it does
-   not block archive when it is absent or failed.
+   absent. For GitHub delivery require the scoped Issue mapping and completed
+   human trace. OpenSpec remains authoritative. Missing publication blocks the
+   remote completion claim, not independent local work.
 
 5. **Assess delta spec sync state**
 
@@ -141,7 +152,7 @@ Archive a completed change in the experimental workflow.
 **Output On Success**
 
 ```
-## Archive Complete
+## Archive Prepared
 
 **Change:** <change-name>
 **Schema:** <schema-name>
@@ -155,7 +166,7 @@ All artifacts complete. All tasks complete.
 - Always prompt for change selection if not provided
 - Use artifact graph (openspec status --json) for completion checking
 - Stop on incomplete canonical tasks or missing approval, validation, or review evidence
-- Do not require a live GitHub Issue mirror for archive
+- Local archive preparation never establishes remote merge or workflow completion
 - Preserve .openspec.yaml when moving to archive (it moves with the directory)
 - Show clear summary of what happened
 - If sync is requested, use openspec-sync-specs approach (agent-driven)

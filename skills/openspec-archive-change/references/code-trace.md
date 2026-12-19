@@ -1,9 +1,10 @@
 # Change code trace
 
-Write one `code-trace.md` per completed change, inside its resolved change root,
-then preserve it with that change's archive. It is a navigation snapshot of the
+Write one `code-trace.md` per change before human trace, inside its resolved
+change root, then refresh it and preserve it with the prepared archive. It is a navigation snapshot of the
 delivered work, not a replacement for canonical requirements or raw test evidence.
-Write explanations in the user's language and preserve actual file/symbol names.
+Use the project's document language from the shared writing contract.
+Preserve actual file/symbol names.
 
 ## Evidence and paths
 
@@ -82,3 +83,8 @@ mapping, for example:
 On resume before completion, refresh the existing trace rather than creating a
 second copy. Later changes get their own snapshots; do not rewrite completed
 historical traces to describe new behavior.
+
+Include current system/change architecture links, human walkthrough sections,
+questions, accepted scope/version and remaining feedback. Record Issue/PR links
+and acceptance applicability when known; an archive snapshot is not proof that
+the PR has merged. Merge observations are captured afterward by workflow.

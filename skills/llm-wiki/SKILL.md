@@ -13,7 +13,7 @@ Respond in the user's language; authored Wiki records use the project's language
 Read applicable AGENTS.md and the selected OpenSpec project's spec/toolbox.
 Resolve wiki_root from workflow project_context or an explicit project mapping.
 Never infer it from this skill's installation directory. For workflow closeout,
-require the user's accepted knowledge offer; direct Wiki requests authorize only
+require the accepted local offer or included GitHub closeout authorization; direct Wiki requests authorize only
 their specified scope. This is a local skill, not an integration with the
 nashsu/llm_wiki desktop application.
 

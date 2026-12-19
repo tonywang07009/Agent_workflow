@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import tempfile
+from urllib.parse import unquote
 import install
 
 root = Path(__file__).resolve().parent
@@ -19,7 +20,7 @@ for c in lessons:
         assert (root / ref['path']).is_file(), ref
 
 skills = sorted((root / 'skills').glob('*/SKILL.md'))
-assert len(skills) == 15
+assert len(skills) == 23
 for entry in skills:
     text = entry.read_text(encoding='utf-8')
     match = re.match(r'^---\n(.*?)\n---', text, re.S)
@@ -28,15 +29,20 @@ for entry in skills:
     assert re.search(r'^description: .+', match[1], re.M), entry
 
 # Check real local Markdown links, not paths illustrated in inline code/fences.
-for base in ('skills', 'docs', 'management'):
-    for document in (root / base).rglob('*.md'):
-        text = document.read_text(encoding='utf-8')
-        text = re.sub(r'^```[^\n]*\n.*?^```\s*$', '', text, flags=re.M | re.S)
-        for target in re.findall(r'\]\(([^)]+)\)', text):
-            if '://' in target or target.startswith('#'):
-                continue
-            target = target.split('#', 1)[0]
-            assert (document.parent / target).is_file(), (document, target)
+homepages = [root / 'README.md', root / 'README.en.md']
+documents = homepages + [page for folder in ('skills', 'docs', 'management')
+                         for page in (root / folder).rglob('*.md')]
+
+for document in documents:
+    text = document.read_text(encoding='utf-8')
+    text = re.sub(r'^```[^\n]*\n.*?^```\s*$', '', text, flags=re.M | re.S)
+
+    for target in re.findall(r'\]\(([^)]+)\)', text):
+        if '://' in target or target.startswith('#'):
+            continue
+        path = document.parent / unquote(target.split('#', 1)[0])
+        assert path.is_file() or (target.endswith('/') and path.is_dir()), (document, target)
+
 for name in ('workflow', 'llm-wiki', 'skill-evolution'):
     for document in (root / 'skills' / name).rglob('*.md'):
         assert not re.search(r'[\u3400-\u9fff]', document.read_text(encoding='utf-8')), document
@@ -81,7 +87,7 @@ assert not (root / 'wiki').exists()
 
 with tempfile.TemporaryDirectory() as tmp:
     repo = Path(tmp)
-    assert install.install(repo) == 15
+    assert install.install(repo) == 23
     for source in (root / 'skills').rglob('*'):
         if source.is_file() and '__pycache__' not in source.parts and source.suffix != '.pyc':
             assert (repo / '.agents' / source.relative_to(root)).read_bytes() == source.read_bytes()
@@ -112,4 +118,6 @@ for line in manifest.read_text(encoding='utf-8').splitlines():
 provenance = json.loads((root / 'PROVENANCE.json').read_text(encoding='utf-8'))
 for record in provenance['files']:
     assert hashlib.sha256((root / record['file']).read_bytes()).hexdigest() == record['package_sha256'], record['file']
-print('PASS: 8 chapters / 90 minutes / 15 skills / references / generated UI / install / refusal paths / hashes / provenance')
+for relative, digest in provenance['portable_workflow']['package_sha256'].items():
+    assert hashlib.sha256((root / relative).read_bytes()).hexdigest() == digest, relative
+print('PASS: 8 chapters / 90 minutes / 23 skills / references / generated UI / install / refusal paths / hashes / provenance')

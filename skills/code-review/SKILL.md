@@ -35,7 +35,8 @@ two axes:
   without hidden preconditions or unnecessary cross-file navigation.
 
 OpenSpec is the canonical spec source. An issue tracker, if present, is mirror
-evidence only and cannot add a requirement, schedule, or acceptance condition.
+planning/progress evidence and cannot independently add requirements or acceptance
+conditions. Mirror approved scheduling decisions; reconcile drift with OpenSpec.
 
 ## Process
 
@@ -58,8 +59,9 @@ For an OpenSpec change, read the source in this order:
 3. A path the user passed that supplements, but does not override, the OpenSpec record.
 4. Mirror Issue data only to identify publication drift; never as a requirement source.
 
-If no approved OpenSpec record exists, ask the user for the governing
-specification. If none exists, the **Spec** sub-agent reports "no spec
+If no approved OpenSpec record exists, reuse an already-recorded governing scope
+where AGENTS.md explicitly permits maintenance without a proposal; otherwise
+ask the user for the governing specification. If none exists, the **Spec** sub-agent reports "no spec
 available".
 
 For a documentation or governance change, use its OpenSpec proposal/spec as the
@@ -73,7 +75,10 @@ tests use version control and CI. Do not write or
 modify a TDD test. Missing coverage for an existing acceptance condition returns
 to TDD; a changed acceptance condition returns to OpenSpec.
 
-Use the [change document rules](../openspec-propose/change-documents.md) to check the approved requirements, design, and tasks.
+Read [Architecture-aware OpenSpec](../grill-with-docs/workflow.md#architecture-aware-openspec) bundled
+with the available `grill-with-docs` skill and apply its review checks. Resolve that
+skill through the current skill catalog; do not assume a repository-local
+installation or invoke its interview for already-settled decisions.
 
 ### 3. Identify the standards sources
 
@@ -138,3 +143,15 @@ A change can pass one axis and fail the other:
 - Code that does exactly what the issue asked but breaks the project's conventions → **Spec pass, Standards fail.**
 
 Reporting them separately stops one axis from masking the other.
+
+## Workflow handoff
+
+Human-readable reports and decision questions use the kit's docs/output.md,
+resolved through workflow project context. Workflow pairs this review with
+ponytail-debt and its [register contract](../workflow/references/technical-debt.md);
+keep the marker findings separate from the Standards and Spec axes.
+
+After findings are resolved, hand off to workflow for updated architecture and
+code trace, human walkthrough, then one complete PR. Concrete interface/ownership
+friction may use improve-codebase-architecture; review itself does not authorize
+unrelated cleanup, change acceptance, remote publication or merge.

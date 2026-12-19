@@ -44,8 +44,11 @@ a new proposal merely because already-approved work is being resumed.
 ## Delivery and evidence
 
 Use workflow for project orchestration and the matching skill for each stage.
-Default: finish one whole change, including validation, sync and archive, then
-pause. Unresolved decisions and additional permissions remain stop conditions.
+Read the installed docs/output.md before drafting instructions or explanations.
+Resolve delivery once in the project toolbox. Use architecture-analysis before prototypes
+or code. Review the diagrams, trace and README together before sync and archive.
+In change mode pause after verified local delivery or verified GitHub merge.
+For GitHub require one Issue and PR per change. Wait for the user to merge. Unresolved decisions and additional permissions remain stop conditions.
 A status-only request does not start implementation.
 
 Each completed change includes an archived `code-trace.md` navigation snapshot.
@@ -60,8 +63,8 @@ without inspecting evidence. Ordinary narrow tests need no extra task framework.
 
 ## Knowledge and evolution
 
-After whole-project closeout, offer llm-wiki. Every completed Wiki update triggers
-a bounded skill-evolution assessment. Verified path/link/command-typo maintenance
+Offer llm-wiki after local completion. GitHub includes knowledge closeout before completion.
+Assess each batch of three newly completed workflow IDs once. A Wiki update adds evidence only. Verified path/link/command-typo maintenance
 may be fixed directly within scope; behavior/policy changes are quality candidates.
 Keep candidates out of active skill discovery until explicit activation. Evaluate
 locally before suggesting a shared update. Use the bundled skills for the exact

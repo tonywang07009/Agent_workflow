@@ -3,6 +3,8 @@ name: skill-evolution
 description: Assess Wiki-backed skill quality improvements, validate isolated project-local candidates against the original, and prepare user-approved local or shared promotion after stable evidence.
 ---
 
+For qualified candidate authoring, apply [writing-for-agents](../writing-for-agents/SKILL.md).
+
 # Skill Evolution
 
 Input: mode (assess, evaluate, promote), project spec/toolbox, Wiki root, bounded

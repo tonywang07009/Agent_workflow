@@ -31,7 +31,7 @@ class WorkflowStateTests(unittest.TestCase):
         repo = self.root / name
         openspec = repo / "openspec"
         openspec.mkdir(parents=True, exist_ok=True)
-        return {"goal": "Deliver " + name, "repo_root": str(repo),
+        return {"delivery": "local", "goal": "Deliver " + name, "repo_root": str(repo),
                 "openspec_root": str(openspec), "current_change": "change-0",
                 "next_step": "Implement pending tasks", "changes": [
                     {"id": f"change-{i}", "original_path": str(openspec / "changes" / f"change-{i}"),
@@ -47,6 +47,44 @@ class WorkflowStateTests(unittest.TestCase):
             evidence.write_text("Fixture evidence; no real project was executed.\n", encoding="utf-8")
             change.update(stage="archived", archive_path=str(archive), evidence=[str(evidence)])
         return record
+
+    def test_delivery_selection_and_resume(self: "WorkflowStateTests") -> None:
+        record = self.record(changes=1)
+        del record["delivery"]
+        with self.assertRaisesRegex(ValueError, "delivery"):
+            self.send("register", record=record)
+
+        record["changes"][0]["stage"] = "spec"
+        result = self.send("register", record={**record, "delivery": "github"})
+        wid = result["id"]
+        resumed = self.send("checkpoint", id=wid, record=record)
+        self.assertEqual(resumed["workflows"][wid]["delivery"], "github")
+        with self.assertRaisesRegex(ValueError, "delivery"):
+            self.send("checkpoint", id=wid, record={**record, "delivery": "local"})
+
+        record = self.archived(record)
+        change = record["changes"][0]
+        change["github"] = {"issue_url": "https://github.com/example/shop/issues/1"}
+        with self.assertRaisesRegex(ValueError, "archived"):
+            self.send("checkpoint", id=wid, record=record)
+
+        change["stage"] = "awaiting_merge"
+        change["github"].update(pr_url="https://github.com/example/shop/pull/2",
+                                head_sha="a" * 40, accepted_head_sha="a" * 40)
+        self.send("checkpoint", id=wid, record=record)
+        with self.assertRaisesRegex(ValueError, "merged"):
+            self.send("complete", id=wid, evidence=change["evidence"])
+
+        change["stage"] = "merged"
+        change["github"].update(merge_sha="b" * 40, merge_evidence=change["evidence"][0])
+        self.send("checkpoint", id=wid, record=record)
+        with self.assertRaisesRegex(ValueError, "closeout"):
+            self.send("complete", id=wid, evidence=change["evidence"])
+
+        for status in ("pending", "accepted", "done"):
+            self.send("knowledge", id=wid, status=status)
+
+        self.assertEqual(self.send("complete", id=wid, evidence=change["evidence"])["completed_count"], 1)
 
     def finish(self, name):
         record = self.archived(self.record(name))
@@ -173,9 +211,12 @@ class WorkflowStateTests(unittest.TestCase):
         legacy = state.load(self.path)
         for workflow in legacy["workflows"].values():
             del workflow["teaching"]
+            del workflow["delivery"]
+        del record["delivery"]
         self.path.write_text(json.dumps(legacy), encoding="utf-8")
         saved = self.send("checkpoint", id=wid, record=record)
         self.assertEqual(saved["workflows"][wid]["teaching"], {"level": "brief", "explained": []})
+        self.assertEqual(saved["workflows"][wid]["delivery"], "local")
         self.assertEqual(saved["completed_count"], 1)
         self.assertEqual(saved["workflows"][original["id"]], legacy["workflows"][original["id"]])
         before = self.path.read_bytes()

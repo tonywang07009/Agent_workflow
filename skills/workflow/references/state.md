@@ -9,7 +9,7 @@ share it for the same OS user, independent of repository, conversation, and
 CODEX_HOME. There is no cross-device sync. Store references and preferences,
 not credentials, full conversations, or raw test output.
 
-Installation copies skills only; it never creates personal state. Read first:
+Installation copies skills and resources; it never creates personal state. Read first:
 missing state returns an empty index without writing. Register only after scope
 is established. If home writes need sandbox permission, use the host approval
 mechanism and identify the exact path. While unavailable, proceed with otherwise
@@ -35,7 +35,9 @@ or unsupported state for recovery; do not reset counts. `--state` is for isolate
 tests or explicit migration, not routine per-project storage.
 
 Read output includes revision, mode, switch_offer, workflows, derived
-completed_count, and switch_due. Each completed workflow ID contributes one.
+completed_count, and switch_due. Each completed workflow ID contributes one. Registration requires an explicit [project delivery selection](project-context.md#delivery-selection).
+A checkpoint cannot switch delivery. Legacy records without delivery retain local behavior; checkpoint
+omissions preserve existing delivery and each change's GitHub mapping.
 Use the helper for mutations; never manually increment the count or edit state.
 
 ## Register and checkpoint
@@ -50,6 +52,7 @@ the CLI after creation. Project and OpenSpec roots must already exist.
   "expected_revision": 0,
   "record": {
     "goal": "Deliver the shop",
+    "delivery": "github",
     "repo_root": "/absolute/shop",
     "openspec_root": "/absolute/shop/openspec",
     "current_change": "login",
@@ -97,7 +100,8 @@ checkpoint omitting project_context preserves its previous mapping. Resolve old
 records before tool selection; never reset counts to add these fields.
 
 `checkpoint` takes the same full record, existing id, and latest revision.
-Stages: planned, spec, apply, review, archived. Update only verified fields;
+Stages: planned, spec, apply, review, prepared, awaiting_merge, merged; archived
+is the final stage for a selected local or legacy contract. Update only verified fields;
 preserve all scoped changes unless the user explicitly changes scope.
 current_change names the current or next change; next_step is a concrete action.
 Checkpoint before pausing and at useful progress/interruption points.
@@ -141,7 +145,7 @@ Use `overview`, `project:<stage>:before/after`, or
 `change:<actual-change-id>:<stage>:before/after` as individual topic keys (choose
 one suffix, not the literal slash). Project stages: interview, setup, closeout;
 change stages: design, specification, implementation, review, human-acceptance,
-sync, archive, readme. Include knowledge explanations in project closeout; an
+sync, archive, readme, pr, merge. Include knowledge explanations in project closeout; an
 optional offer need not be accepted to finish its explanation. These are teaching
 topics, independent of the helper's implementation stage enum.
 
@@ -163,15 +167,15 @@ Every request also requires the latest expected_revision:
 
 | Action and fields | Use |
 |---|---|
-| `complete`, `id`, `evidence: [absolute file paths]` | After verified change and project acceptance, sync, and archive. Checks existence/structure only, not evidence semantics. Completed records cannot be checkpointed. |
+| `complete`, `id`, `evidence: [absolute file paths]` | After verified manual merge for every GitHub change, project acceptance and required closeout; local contracts require archive. Checks existence/structure only, not evidence semantics. Completed records cannot be checkpointed. |
 | `offer-mode` | When switch_due is true at closeout; saves pending before asking. Threshold: scripts/state.py SWITCH_AFTER = 5. |
 | `answer-mode`, `accept: true/false` | Explicit answer to a pending offer. False preserves mode and suppresses future unsolicited offers. No answer means no request. |
 | `set-mode`, `mode: "auto"/"change"` | Explicit user mode request, even before five completions. Settles preference without a later threshold prompt. |
-| `knowledge`, `id`, `status: "pending"` | Before the first curation offer for a completed workflow. |
-| `knowledge`, `id`, `status: "accepted"/"declined"` | Explicit answer. A declined/done record can become accepted again on a new explicit request. |
+| `knowledge`, `id`, `status: "pending"` | Before included closeout after all GitHub changes merge, or a local optional offer after completion. |
+| `knowledge`, `id`, `status: "accepted"/"declined"` | Existing explicit closeout authorization for a new workflow, or an explicit answer to a legacy offer; never infer consent from silence. |
 | `knowledge`, `id`, `status: "done"` | After accepted curation actually finishes. Does not affect delivery count. |
 
-Example completion request, after checkpointing all archived changes:
+Example completion request, after checkpointing merged changes and completing required closeout:
 
 ```json
 {
@@ -182,12 +186,43 @@ Example completion request, after checkpointing all archived changes:
 }
 ```
 
-Persist pending before presenting a question so interrupted closeout is resumable.
-On resume, also inspect closeout questions on this project's completed records.
-If not_offered, finish that missed offer without recounting. Pending is neither
-consent nor decline. Ask global mode first, then that workflow's knowledge question,
-one at a time. An explicit request to do other work leaves the question pending;
-do not block authorized work on an optional preference answer.
+For a new GitHub workflow, included knowledge closeout can transition pending
+-> accepted -> done after all changes are merged, before complete. Record the
+already-approved scope rather than asking a duplicate routine question. Missing
+closeout blocks complete. Legacy optional knowledge transitions remain available
+after completion and do not rewrite historical consent or counts.
+
+## GitHub fields and completion
+
+Per-change github data uses actual observed URLs and full Git SHAs:
+
+```json
+{
+  "stage": "awaiting_merge",
+  "github": {
+    "issue_url": "https://github.com/example/shop/issues/1",
+    "pr_url": "https://github.com/example/shop/pull/3",
+    "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "accepted_head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}
+```
+
+These are fixture values, not evidence. apply/review/prepared stages require an
+Issue; awaiting_merge also requires PR/head/accepted-head. prepared,
+awaiting_merge and merged require existing archive and evidence paths. To mark
+merged, add merge_sha and an absolute merge_evidence file containing the actual
+GitHub observation (repository, intended base, PR state, accepted head, required
+checks, merge SHA/date and Issue disposition). Merge receipts are post-merge local
+records, not content retroactively inserted into the already-merged PR.
+
+The helper validates structure, same-repository Issue/PR identity, full SHA form,
+head/accepted-head equality, reachable evidence and serial scope. It does not
+contact GitHub or judge receipt truth; the agent must inspect those facts.
+Only one change may be beyond planned without being merged, and dependencies
+must already be merged. Do not relabel local archives as merged or change the
+delivery contract just to bypass a missing capability. Preserve completed local
+history and migrate an active contract only on an explicit user decision.
 
 ## Evolution closeout hook
 
