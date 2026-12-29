@@ -59,10 +59,11 @@ bash setup-tools.sh "/absolute/path/to/your-practice-repo" resume_download src/d
 </details>
 
 ## 升級既有安裝
-
-先檢查本機修改，再從**新版教材根目錄**執行下列指令。[升級程式](upgrade.py)會自動更新未經修改的原始檔，並逐一顯示本機差異。
+1.先拉取最新workflow內容
+2.再從**新版教材根目錄**執行下列指令。[升級程式](upgrade.py)會自動更新未經修改的原始檔，並逐一顯示本機差異。
 
 ```bash
+git pull 
 python3 -B install.py --upgrade "/absolute/path/to/your-practice-repo"
 ```
 
