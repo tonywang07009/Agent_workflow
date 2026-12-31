@@ -2,7 +2,7 @@
 
 [繁體中文](README.md) · [English](README.en.md)
 
-Use this kit to guide an agent through a project. You agree on observable results, review the implementation against those results and decide when to accept it. Try the offline check before changing a practice repository.
+Used  standardization working flow to improve codex design  and development coding ability.
 
 ## Main workflow
 
