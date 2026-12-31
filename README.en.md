@@ -59,10 +59,11 @@ This command can install missing tools, copy the kit on first use, build an inde
 </details>
 
 ## Upgrade an existing installation
-
-Run this command from the **new kit root**. Review local work first. [The upgrader](upgrade.py) applies unchanged originals automatically and presents local differences for review.
+1. re pull the git content  
+2. Run this command from the **new kit root**. Review local work first. [The upgrader](upgrade.py) applies unchanged originals automatically and presents local differences for review.
 
 ```bash
+git pull
 python3 -B install.py --upgrade "/absolute/path/to/your-practice-repo"
 ```
 
